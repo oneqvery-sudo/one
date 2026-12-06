@@ -71,37 +71,58 @@
 
 
 
-<!--작품이미지-->
+<div class="artwork-view">
 
+    <!-- 왼쪽 세로 관계 노선도 -->
+    <svg class="relation-side-map" viewBox="0 0 130 650">
+
+        <!-- 기본 노선 -->
+        <path class="side-map-line"
+            d="M 45 117 V 530 H 90 V 626"/>
+
+        <!-- 이동하는 빛 -->
+        <path class="side-map-light"
+            d="M 90 626 V 530 H 45 V 117"/>
+
+        <!-- 1번: 얽히기 -->
+        <circle cx="90" cy="626" r="7" class="side-map-station"/>
+
+        <!-- 2번: 관계 -->
+        <circle cx="90" cy="530" r="7" class="side-map-station"/>
+
+        <!-- 3번: 관계_시간 -->
+        <circle cx="45" cy="530" r="7" class="side-map-station"/>
+
+        <!-- 4번: 관계_낙하 -->
+        <circle cx="45" cy="320" r="7" class="side-map-station"/>
+
+        <!-- 5번: 관계_침전 -->
+        <circle cx="45" cy="117" r="7" class="side-map-station"/>
+
+    </svg>
+
+
+
+    <!--작품이미지-->
     <div class="artwork-container">
         <div class="artwork" id="relation-2">
-            <a href="artworks/artwork0.html">
                 <img src="../tree/images/tree6.png" alt="얽히기">
-            </a>
         </div>        
 
         <div class="artwork" id="relation-1">
-            <a href="artworks/artwork1.html">
                 <img src="images/relation1.jpg" alt="관계">
-            </a>
         </div>
 
         <div class="artwork" id="relation-3">
-            <a href="artworks/artwork2.html">
                 <img src="images/relation2.jpg" alt="관계_시간">
-            </a>
         </div>
 
         <div class="artwork" id="relation-4">
-            <a href="artworks/artwork3.html">
                 <img src="images/relation3.jpg" alt="관계_낙하">
-            </a>
         </div>
 
         <div class="artwork" id="relation-5">
-            <a href="artworks/artwork4.html">
                 <img src="images/relation4.jpg" alt="관계_침전">
-            </a>
         </div>
 
 
@@ -109,8 +130,18 @@
     </div>
 
 
-
-
+    <!-- 작품 정보 캡션 -->
+    <div class="artwork-caption">
+        <div class="detail-info">
+            <h1 class="caption-title"></h1>
+            <p class="caption-text"></p>
+            <a class="caption-link"
+            href="https://www.instagram.com/p/DeuW9dwn1WT/"
+            target="_blank"
+            rel="noopener noreferrer">@oneq_ery</a>
+        </div>
+    </div>
+</div>
 
 
 <!--서브페이지 버튼들-->
@@ -126,64 +157,6 @@
 
 </div>
 
-
-<!-- 페이지 전환 모션 -->
-
-<div class="transition-screen">
-
-    <!-- 시리즈 소개 -->
-    <div class="series-intro">
-        <h2>관계</h2>
-        <p>
-            개별적으로 존재하는 것처럼 보이는 모든 존재가 보이지 않는 연결 속에서 서로 영향을 주고받는다는 생각을 표현했다.
-            대나무뿌리와 붉은실을 통해 인연의 연결을 드러내고, 함께 살아가는 세계의 의미를 담았다.
-        </p>
-    </div>
-
-
-    <!-- 관계 노선도 -->
-    <svg class="relation-transition" viewBox="336 227 300 300">
-
-        <path class="base-line"
-            d="M 521 464 L 474 369 L 452 329 L 452 260"/>
-
-        <path class="light-line"
-            d="M 521 464 L 474 369 L 452 329 L 452 290"/>
-
-        <circle cx="521" cy="464" r="7" class="start-point"/>
-        <circle cx="494" cy="409" r="7" class="non-interactive"/>
-        <circle cx="474" cy="369" r="7" class="station-point"/>
-        <circle cx="452" cy="329" r="7" class="station-point"/>
-        <circle cx="452" cy="290" r="7" class="end-point"/>
-
-    </svg>
-
-
-    <!-- 메인 노선도 전환 장면 -->
-    <svg class="main-transition" viewBox="0 0 1200 730">
-
-        <!-- 기본 노선 -->
-        <path class="main-base-line"
-            d="M 140 657 H 811"/>
-
-        <!-- 이동하는 빛 -->
-        <path class="main-light-line"
-            d="M 140 657 H 811"/>
-
-        <!-- 프로젝트 역 -->
-        <circle cx="140" cy="657" r="5"
-            class="main-project-point"/>
-
-    </svg>
-
-    <!-- 메인 노선도 아래 랜덤 글귀 -->
-    <div class="random-quote"></div>    
-
-        
-    <!-- 전환 중 작품 설명 -->
-    <div class="transition-caption"></div>
-
-</div>
 
 
 
@@ -267,14 +240,16 @@ function updateMovingLight() {
     const centers = Array.from(artworks).map(artwork => {
         const rect = artwork.getBoundingClientRect();
 
-        return rect.left - containerRect.left
+        return rect.left
             + container.scrollLeft
             + rect.width / 2;
     });
 
     // 현재 화면 중앙의 콘텐츠 좌표
     const currentCenter =
-        container.scrollLeft + container.clientWidth / 2;
+        containerRect.left
+        + container.scrollLeft
+        + container.clientWidth / 2;
 
     let x = centers[0];
     let progress = 0;
@@ -305,6 +280,67 @@ function updateMovingLight() {
     light.setAttribute('x1', x - length / 2);
     light.setAttribute('x2', x + length / 2);
     light.style.opacity = length < 2 ? 0 : 1;
+
+
+
+
+
+
+
+
+    
+
+    // 왼쪽 세로 관계 노선도의 이동하는 빛
+    const sideLight = document.querySelector(
+        '.relation-side-map .side-map-light'
+    );
+
+    if (sideLight) {
+        const totalLength = sideLight.getTotalLength();
+
+        // 관계 노선도의 각 역까지 거리
+        const stationDistances = [0, 96, 141, 351, 554];
+
+        const artworkIndex = centers.findIndex((center, index) =>
+            index < centers.length - 1 &&
+            currentCenter >= center &&
+            currentCenter <= centers[index + 1]
+        );
+
+        let routeProgress = 0;
+
+        if (artworkIndex !== -1) {
+            routeProgress = artworkIndex + progress;
+        } else if (currentCenter >= centers[centers.length - 1]) {
+            routeProgress = artworks.length - 1;
+        }
+
+        const currentIndex = Math.min(
+            Math.floor(routeProgress),
+            stationDistances.length - 2
+        );
+
+        const segmentProgress = routeProgress >= artworks.length - 1
+            ? 1
+            : routeProgress - currentIndex;
+
+        const position =
+            stationDistances[currentIndex]
+            + (stationDistances[currentIndex + 1]
+                - stationDistances[currentIndex])
+            * segmentProgress;
+
+        const sideLength =
+            40 * Math.min(segmentProgress, 1 - segmentProgress) * 2;
+
+        sideLight.style.strokeDasharray =
+            `${sideLength} ${totalLength}`;
+
+        sideLight.style.strokeDashoffset =
+            -(position - sideLength / 2);
+
+        sideLight.style.opacity = sideLength < 2 ? 0 : 1;
+    }
 }
 
 function updateMapPosition() {
@@ -325,7 +361,7 @@ function updateMapPosition() {
     const centers = Array.from(artworks).map(artwork => {
     const rect = artwork.getBoundingClientRect();
 
-        return rect.left - containerRect.left
+        return rect.left
             + container.scrollLeft
             + rect.width / 2;
     });
@@ -369,9 +405,13 @@ function updateActiveArtwork() {
         }
     });
 
-    const stations = document.querySelectorAll('.map-station');
+        const stations = document.querySelectorAll('.map-station');
 
-    artworks.forEach((artwork, index) => {
+        const sideStations = document.querySelectorAll(
+            '.relation-side-map .side-map-station'
+        );
+
+            artworks.forEach((artwork, index) => {
         const isActive = artwork === closestArtwork;
 
         artwork.classList.toggle('active', isActive);
@@ -379,7 +419,71 @@ function updateActiveArtwork() {
         if (stations[index]) {
             stations[index].classList.toggle('active', isActive);
         }
+
+        if (sideStations[index]) {
+            sideStations[index].classList.toggle('active', isActive);
+        }
+
     });
+
+    // 작품별 정보
+    const artworkInfo = {
+        "relation-2": {
+            title: "얽히기",
+            size: "50 x 105cm, 순지에 수묵, 2023",
+            link: "https://www.instagram.com/p/DeuW9dwn1WT/"
+        },
+
+        "relation-1": {
+            title: "관계",
+            size: "78 x 78cm, 장지에 분채, 실, 2025",
+            link: ""
+        },
+
+        "relation-3": {
+            title: "관계_시간",
+            size: "25 x 150cm, 견과 캔퍼스에 분채, 아크릴, 실, 2025",
+            link: ""
+        },
+
+        "relation-4": {
+            title: "관계_낙하",
+            size: "52 x 25cm, 장지에 분채, 실, 2025-ing",
+            link: ""
+        },
+
+        "relation-5": {
+            title: "관계_침전",
+            size: "Ø30cm, Ø20cm, 장지에 분채, 실, 2025-ng",
+            link: ""
+        }
+    };
+
+
+    // 현재 작품의 정보 표시
+    function updateArtworkCaption() {
+        const activeArtwork = document.querySelector('.artwork.active');
+
+        if (!activeArtwork) return;
+
+        const info = artworkInfo[activeArtwork.id];
+
+        if (!info) return;
+
+        document.querySelector('.caption-title').textContent = info.title;
+        document.querySelector('.caption-text').textContent = info.size;
+
+        const link = document.querySelector('.caption-link');
+
+        if (info.link) {
+            link.href = info.link;
+            link.style.display = 'inline';
+        } else {
+            link.style.display = 'none';
+        }
+    }
+
+    updateArtworkCaption();
 
 }
 
@@ -487,396 +591,6 @@ window.addEventListener("load", () => {
         window.scrollTo(0, 0);
     });
 });
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// 메인페이지로 돌아가는 전환 모션
-async function transitionToMain() {
-    const screen = document.querySelector(".transition-screen");
-
-    if (!screen) {
-        location.href = "../index.html";
-        return false;
-    }
-
-    // 현재 페이지의 노선도 이름과 역 번호 확인
-    const hash = location.hash;
-    const match = hash.match(/(relation|tree|black|yin)-(\d+)/);
-
-    const routeName = match ? match[1] : "relation";
-    const target = match ? Number(match[2]) : 1;
-
-    // 현재 페이지에 해당하는 노선도 선택
-    const routeScene = screen.querySelector(
-        `.${routeName}-transition`
-    );
-
-    const mainScene = screen.querySelector(".main-transition");
-    const projectPoint = screen.querySelector(".main-project-point");
-
-    if (!routeScene) {
-        location.href = "../index.html";
-        return false;
-    }
-
-    const stations = [
-        ...routeScene.querySelectorAll(
-            ".start-point, .station-point, .end-point, .non-interactive"
-        )
-    ];
-
-    const lightLine = routeScene.querySelector(".light-line");
-
-    if (!lightLine || !stations.length || !mainScene || !projectPoint) {
-        location.href = "../index.html";
-        return false;
-    }
-
-    const actualTarget = Math.min(
-        Math.max(1, currentStationNumber),
-        stations.length
-    );
-
-    // 모든 노선도 숨기기
-    screen.querySelectorAll("svg").forEach(svg => {
-        svg.style.display = "none";
-    });
-
-    // 작품별 설명
-    const relationCaptions = [
-        "서로 다른 존재는 보이지 않는 연결로 하나의 세계를 이룬다",
-        "뿌리가 얽히고 끊어지듯 인연의 형성과 끝맺다",
-        "사라진 관계는 흔적을 남기고 새로운 관계로 이어가다",
-        "추락은 위기에서 벗어나 평등으로 나아가는 계기이다",
-        "관계_침전"
-    ];
-
-
-
-    // 현재 노선도와 메인 노선도 표시
-    routeScene.style.display = "block";
-    mainScene.style.display = "block";
-
-    routeScene.style.opacity = 1;
-    mainScene.style.opacity = 0;
-    mainScene.style.visibility = "visible";
-
-    screen.classList.remove("play", "reverse");
-    screen.style.display = "flex";
-
-    void screen.offsetWidth;
-
-    // 노선의 길이 계산
-    const totalLength = lightLine.getTotalLength();
-
-    const stationLengths = stations.map(station => {
-        const cx = Number(station.getAttribute("cx"));
-        const cy = Number(station.getAttribute("cy"));
-
-        let closestLength = 0;
-        let minDistance = Infinity;
-
-        for (let i = 0; i <= 2000; i++) {
-            const length = totalLength * i / 2000;
-            const point = lightLine.getPointAtLength(length);
-
-            const distance = Math.hypot(
-                point.x - cx,
-                point.y - cy
-            );
-
-            if (distance < minDistance) {
-                minDistance = distance;
-                closestLength = length;
-            }
-        }
-
-        return closestLength;
-    });
-
-    // 역 반짝임
-    const blink = station => new Promise(resolve => {
-        const animation = station.animate(
-            [
-                { fill: "#f5a623" },
-                { fill: "black" },
-                { fill: "#f5a623" },
-                { fill: "black" }
-            ],
-            {
-                duration: 1800,
-                fill: "forwards"
-            }
-        );
-
-        animation.onfinish = () => {
-            station.style.fill = "black";
-            animation.cancel();
-            resolve();
-        };
-    });
-
-    // 빛 이동
-    const move = (from, to) => new Promise(resolve => {
-        const dashLength = 5;
-
-        const start = -(stationLengths[from] - dashLength / 2);
-        const end = -(stationLengths[to] - dashLength / 2);
-
-        lightLine.style.strokeDasharray =
-            `${dashLength} ${totalLength}`;
-
-        lightLine.style.strokeDashoffset = start;
-        lightLine.style.opacity = 1;
-
-        const animation = lightLine.animate(
-            [
-                { strokeDashoffset: start },
-                { strokeDashoffset: end }
-            ],
-            {
-                duration: 700,
-                easing: "linear",
-                fill: "forwards"
-            }
-        );
-
-        animation.onfinish = () => {
-            lightLine.style.strokeDashoffset = end;
-            lightLine.style.opacity = 0;
-            animation.cancel();
-            resolve();
-        };
-    });
-
-    // 노선 초기화
-    lightLine.style.strokeDasharray = `5 ${totalLength}`;
-    lightLine.style.strokeDashoffset = 0;
-    lightLine.style.opacity = 0;
-
-    stations.forEach(station => {
-        station.style.fill = "black";
-    });
-
-
-
-    // 작품 설명 영역
-    const caption = screen.querySelector(".transition-caption");
-
-    // 현재 역에서 첫 번째 역까지 역순으로 이동
-    for (let i = actualTarget - 1; i >= 0; i--) {
-
-        if (i < actualTarget - 1) {
-            await move(i + 1, i);
-        }
-
-    // 작품 설명 변경
-    if (caption) {
-        caption.style.transition = "none";
-        caption.textContent = relationCaptions[i];
-        caption.style.opacity = 1;
-    }
-        await blink(stations[i]);
-    }
-
-    // 노선도와 위아래 설명을 동시에 사라지게 하기
-    const seriesIntro = screen.querySelector(".series-intro");
-
-    routeScene.style.transition = "opacity 400ms ease";
-    routeScene.style.opacity = 0;
-
-    if (caption) {
-        caption.style.transition = "opacity 400ms ease";
-        caption.style.opacity = 0;
-    }
-
-    if (seriesIntro) {
-        seriesIntro.style.transition = "opacity 400ms ease";
-        seriesIntro.style.opacity = 0;
-    }
-
-    // 세 요소가 사라질 때까지 대기
-    await new Promise(resolve => setTimeout(resolve, 500));
-
-    // 주제 설명 초기화
-    if (seriesIntro) {
-        seriesIntro.style.display = "none";
-    }
-
-
-
-
-
-    
-
-    // 랜덤 글귀 설정
-    const quoteBox = screen.querySelector(".random-quote");
-
-    const quotes = [
-        "사유",
-        "대화",
-        "연결",
-        "정보",
-        "해석",
-        "관찰",
-        "기억",
-        "관계",
-        "확장",
-        "파생",
-        "시선",
-        "흔적",
-        "가능성",
-        "되돌아보기",
-        "정보수집가",
-
-        "익숙한 것을 다시 바라보기.",
-        "하나의 생각에서 또 다른 생각으로.",
-        "서로 다른 관점이 만나 새로운 의미를 만든다.",
-        "지나간 이야기에서 새로운 가능성을 발견한다.",
-        "사소한 정보가 생각의 시작이 되기도 한다.",
-        "대화는 새로운 생각을 만들어 낸다.",
-        "작품을 바라보는 또 하나의 시선.",
-        "하나의 이미지에서 여러 이야기가 파생된다.",
-        "생각은 서로 연결되고 확장된다.",
-        "처음의 질문으로 다시 돌아가기.",
-        "작품을 통해 나의 생각을 건네다.",
-        "익숙한 대상에 새로운 의미를 부여하다.",
-
-        "그림은 세계를 이해하고 해석하는 매개체가 될 수 있다.",
-        "나의 사고방식 자체를 작품의 일부로 받아들이다.",
-        "중요하지 않다고 여겼던 정보가 일상에 영향을 미치기도 한다.",
-        "타인과 의견을 주고받으며 사고를 확장하다.",
-        "작품은 내가 감상자에게 건네는 말과 같다.",
-        "작품과 대화를 나누며 처음에는 생각하지 못했던 이야기를 만들어 간다.",
-        "처음 작업을 시작했을 때의 마음을 다시 떠올리다.",
-        "작품을 오래 바라보고 생각하는 태도.",
-        "감상자 자신만의 사유를 이어 가다.",
-        "지나간 이야기로 돌아가 새로운 이야기를 시작하다."
-    ];
-    const randomIndex = Math.floor(Math.random() * quotes.length);
-
-    // 글귀 내용과 종류 설정
-    if (quoteBox) {
-        const selectedQuote = quotes[randomIndex];
-
-        quoteBox.textContent = selectedQuote;
-
-        if (selectedQuote.length <= 10 && !selectedQuote.includes(".")) {
-            quoteBox.className = "random-quote word";
-        } else {
-            quoteBox.className = "random-quote sentence";
-        }
-
-        quoteBox.style.transition = "none";
-        quoteBox.style.opacity = 0;
-    }
-
-    // 메인 노선도와 랜덤 글귀 등장
-    mainScene.style.visibility = "visible";
-    mainScene.style.transition = "opacity 500ms ease";
-
-    void mainScene.getBoundingClientRect();
-
-    if (quoteBox) {
-        quoteBox.style.transition = "opacity 500ms ease";
-    }
-
-    mainScene.style.opacity = 1;
-
-    if (quoteBox) {
-        quoteBox.style.opacity = 1;
-    }
-
-    await new Promise(resolve => setTimeout(resolve, 550));
-
-
-    // 오른쪽에서 프로젝트 역으로 빛 이동
-    const mainLight = mainScene.querySelector(".main-light-line");
-    const mainTotalLength = mainLight.getTotalLength();
-
-    const dashLength = 5;
-
-    const start = -(mainTotalLength - dashLength / 2);
-    const end = -(dashLength / 2);
-
-    mainLight.style.strokeDasharray =
-        `${dashLength} ${mainTotalLength}`;
-
-    mainLight.style.strokeDashoffset = start;
-    mainLight.style.opacity = 1;
-
-    const lightAnimation = mainLight.animate(
-        [
-            { strokeDashoffset: start },
-            { strokeDashoffset: end }
-        ],
-        {
-            duration: 1000,
-            easing: "linear",
-            fill: "forwards"
-        }
-    );
-
-    await lightAnimation.finished;
-
-    mainLight.style.opacity = 0;
-    lightAnimation.cancel();
-
-    // 프로젝트 역 세 번 깜빡이기
-    const projectBlink = projectPoint.animate(
-        [
-            { fill: "#f5a623" },
-            { fill: "black" },
-            { fill: "#f5a623" },
-            { fill: "black" }
-        ],
-        {
-            duration: 2000,
-            easing: "ease-in-out",
-            fill: "forwards"
-        }
-    );
-
-    await projectBlink.finished;
-
-    projectPoint.style.fill = "black";
-    projectBlink.cancel();
-
-    // 메인 노선도와 랜덤 글귀 부드럽게 사라지기
-    mainScene.style.transition = "opacity 1000ms ease";
-    mainScene.style.opacity = 0;
-
-    if (quoteBox) {
-        quoteBox.style.transition = "opacity 1000ms ease";
-        quoteBox.style.opacity = 0;
-    }
-
-    await new Promise(resolve => setTimeout(resolve, 2000));
-
-    // 메인페이지로 이동
-    location.href = "../index.html";
-
-    return false;
-}
 
 
 
