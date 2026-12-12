@@ -190,10 +190,14 @@
         <div class="detail-info">
             <h1 class="caption-title">떠올리기</h1>
             <p class="caption-text">작품 크기, 재료, 제작연도</p>
-            <a class="caption-link"
+            <a class="caption-link instagram-link"
                href="#"
                target="_blank"
                rel="noopener noreferrer">@oneq_ery</a>
+            <a class="caption-link report-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer">작품 기록</a>
         </div>
     </div>
 
@@ -480,73 +484,85 @@ function updateActiveArtwork() {
         "yin-yang-3": {
             title: "떠올리기",
             size: "76 x 223cm, 순지에 수묵, 2023",
-            link: "https://www.instagram.com/p/DeuWcBoHyGd/"
+            instagramLink: "https://www.instagram.com/p/DeuWcBoHyGd/",
+            reportLink: ""
         },
 
         "yin_yang-1": {
             title: "쉼",
             size: "72.7 x 60.6cm, 순지에 수묵, 2025",
-            link: "https://www.instagram.com/p/DeuXwGpH3hq/"
+            instagramLink: "https://www.instagram.com/p/DeuXwGpH3hq/",
+            reportLink: ""
         },
 
         "yin_yang-2": {
             title: "형제자매",
             size: "68 x 66cm, 순지에 수묵, 2026",
-            link: "https://www.instagram.com/p/DeuXSKpn5ru/"
+            instagramLink: "https://www.instagram.com/p/DeuXSKpn5ru/",
+            reportLink: ""
         },
 
         "yin_yang-4": {
             title: "우울",
             size: "97 x 130cm, 순지에 수묵, 2026",
-            link: "https://www.instagram.com/p/DeuX3IinxeK/"
+            instagramLink: "https://www.instagram.com/p/DeuX3IinxeK/",
+            reportLink: ""
         },
 
         "yin_yang-5": {
             title: "집중",
             size: "130 x 162cm, 순지에 수묵, 2026",
-            link: "https://www.instagram.com/p/DeuX9ypH8wj/"
+            instagramLink: "https://www.instagram.com/p/DeuX9ypH8wj/",
+            reportLink: ""
         },
 
         "yin_yang-6": {
             title: "쌍둥이",
             size: "72.7 x 121.2cm, 순지에 수묵, 2026",
-            link: "https://www.instagram.com/p/DeuXGGHHxuo/"
+            instagramLink: "https://www.instagram.com/p/DeuXGGHHxuo/",
+            reportLink: ""
         },
 
         "yin_yang-7": {
             title: "독자",
             size: "98.5 x 73cm, 순지에 수묵, 2026",
-            link: "https://www.instagram.com/p/DeuXXqdn9AT/"
+            instagramLink: "https://www.instagram.com/p/DeuXXqdn9AT/",
+            reportLink: ""
         },
 
         "yin_yang-8": {
             title: "얼굴",
             size: "151 x 91.5cm, 순지에 수묵, 2026",
-            link: "https://www.instagram.com/p/DeuXpLEH0Sr/"
+            instagramLink: "https://www.instagram.com/p/DeuXpLEH0Sr/",
+            reportLink: ""
         },
 
         "yin_yang-9": {
             title: "군중",
             size: "97.5 x 196cm, 순지에 수묵, 2026",
-            link: "https://www.instagram.com/p/DewGlJvn2rT/"
+            instagramLinkk: "https://www.instagram.com/p/DewGlJvn2rT/",
+            reportLink: ""
         },
 
         "yin_yang-10": {
             title: "죽음",
             size: "187.4 x 296.5cm, 순지에 수묵, 2026",
-            link: "https://www.instagram.com/p/DeuYEOFn0sJ/"
+            instagramLink: "https://www.instagram.com/p/DeuYEOFn0sJ/",
+            reportLink: ""
         },
 
         "yin_yang-11": {
             title: "사진",
             size: "68.5 x 404cm, 순지에 수묵, 2026",
-            link: "https://www.instagram.com/p/DfFQRUzn2gO/"
+            instagramLink: "https://www.instagram.com/p/DfFQRUzn2gO/",
+            reportLink: ""
         },
 
         "yin_yang-12": {
             title: "숲0",
             size: "181.9 x 118.4cm, 순지에 수묵, 2026",
-            link: "https://www.instagram.com/p/DfFQZj3Hwvk/"
+            instagramLink: "https://www.instagram.com/p/DfFQZj3Hwvk/",
+            reportLink: ""
         }
     };
 
@@ -564,13 +580,23 @@ function updateActiveArtwork() {
         document.querySelector('.caption-title').textContent = info.title;
         document.querySelector('.caption-text').textContent = info.size;
 
-        const link = document.querySelector('.caption-link');
+        const instagramLink = document.querySelector('.instagram-link');
+        const reportLink = document.querySelector('.report-link');
 
-        if (info.link) {
-            link.href = info.link;
-            link.style.display = 'inline';
+        // 인스타그램 링크
+        if (info.instagramLink) {
+            instagramLink.href = info.instagramLink;
+            instagramLink.style.display = 'inline';
         } else {
-            link.style.display = 'none';
+            instagramLink.style.display = 'none';
+        }
+
+        // 작품 기록 링크
+        if (info.reportLink) {
+            reportLink.href = info.reportLink;
+            reportLink.style.display = 'inline';
+        } else {
+            reportLink.style.display = 'none';
         }
     }
 
@@ -681,7 +707,11 @@ window.addEventListener("load", () => {
     });
 });
 
-
+// 메인페이지로 바로 이동
+function transitionToMain() {
+    window.location.href = "../index.html";
+    return false;
+}
 
 
 window.addEventListener('load', () => {
