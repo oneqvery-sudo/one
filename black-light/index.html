@@ -11,7 +11,6 @@
 <body>
 
 <!-- 시리즈 노선도-->
-
 <div class="series-map">
     <div class="map-track">
 
@@ -19,53 +18,66 @@
              width="900"
              height="100">
 
+            <!-- 노선 -->
+            <line id="map-line"
+                x1="60" y1="35" x2="840" y2="35"
+                stroke="#888"
+                stroke-width="3"/>
 
-        <!-- 노선 -->
-        <line id="map-line"
-            x1="60" y1="35" x2="840" y2="35"
-            stroke="#888"
-            stroke-width="3"/>
+            <!-- 이동하는 빛 -->
+            <line id="moving-light"
+                x1="60" y1="35" x2="100" y2="35"
+                stroke="#f5c542"
+                stroke-width="4"
+                stroke-linecap="round"
+                style="filter: drop-shadow(0 0 5px #f5c542);"/>
 
-        <!-- 이동하는 빛 -->
-        <line id="moving-light"
-            x1="60" y1="35" x2="100" y2="35"
-            stroke="#f5c542"
-            stroke-width="4"
-            stroke-linecap="round"
-            style="filter: drop-shadow(0 0 5px #f5c542);"/>
+            <!-- 역 1: 닿기 -->
+            <g class="map-station"
+               transform="translate(60 0)"
+               onclick="goToArtwork(0)"
+               style="cursor: pointer;">
+                <circle cx="0" cy="35" r="7"/>
+                <text x="0" y="65">닿기</text>
+            </g>
 
-        <!-- 역 1 -->
-        <g class="map-station">
-            <circle cx="0" cy="35" r="7"/>
-            <text x="0" y="65">닿기</text>
-        </g>
+            <!-- 역 2: 건물 -->
+            <g class="map-station"
+               transform="translate(255 0)"
+               onclick="goToArtwork(1)"
+               style="cursor: pointer;">
+                <circle cx="0" cy="35" r="7"/>
+                <text x="0" y="65">건물</text>
+            </g>
 
-        <!-- 역 2 -->
-        <g class="map-station">
-            <circle cx="0" cy="35" r="7"/>
-            <text x="0" y="65">건물</text>
-        </g>
+            <!-- 역 3: 운동장 -->
+            <g class="map-station"
+               transform="translate(450 0)"
+               onclick="goToArtwork(2)"
+               style="cursor: pointer;">
+                <circle cx="0" cy="35" r="7"/>
+                <text x="0" y="65">운동장</text>
+            </g>
 
-        <!-- 역 3 -->
-        <g class="map-station">
-            <circle cx="0" cy="35" r="7"/>
-            <text x="0" y="65">운동장</text>
-        </g>
+            <!-- 역 4: 벤치 -->
+            <g class="map-station"
+               transform="translate(645 0)"
+               onclick="goToArtwork(3)"
+               style="cursor: pointer;">
+                <circle cx="0" cy="35" r="7"/>
+                <text x="0" y="65">벤치</text>
+            </g>
 
-        <!-- 역 4 -->
-        <g class="map-station">
-            <circle cx="0" cy="35" r="7"/>
-            <text x="0" y="65">벤치</text>
-        </g>
+            <!-- 역 5: 커튼 -->
+            <g class="map-station"
+               transform="translate(840 0)"
+               onclick="goToArtwork(4)"
+               style="cursor: pointer;">
+                <circle cx="0" cy="35" r="7"/>
+                <text x="0" y="65">커튼</text>
+            </g>
 
-        <!-- 역 5 -->
-        <g class="map-station">
-            <circle cx="0" cy="35" r="7"/>
-            <text x="0" y="65">커튼</text>
-        </g>
-
-
-    </svg>
+        </svg>
     </div>
 </div>
 
@@ -73,20 +85,64 @@
 
 
 
-
+<!-- 작품 페이지 화면 -->
 <div class="artwork-view">
 
     <!-- 왼쪽 세로 검은빛 노선도 -->
-    <svg class="black-light-side-map" viewBox="0 0 180 400">
-        <path class="side-map-line" d="M 45 350 V 120 H 130"/>
-        <path class="side-map-light" d="M 45 350 V 120 H 130"/>
+    <svg class="black-light-side-map" viewBox="0 0 150 650">
 
-        <circle cx="45" cy="350" r="7" class="side-map-station"/>
-        <circle cx="45" cy="292" r="7" class="side-map-station"/>
-        <circle cx="45" cy="234" r="7" class="side-map-station"/>
-        <circle cx="85" cy="120" r="7" class="side-map-station"/>
-        <circle cx="130" cy="120" r="7" class="side-map-station"/>
+    <!-- 기본 노선: 메인 경로 -->
+    <path class="side-map-line"
+        d="M 45 181 H 135 V 76 H 15 V 10"/>
+
+    <!-- 기본 노선: 닿기 방향 가지 -->
+    <path class="side-map-line"
+        d="M 45 181 V 626"/>
+
+    <!-- 이동하는 빛: 메인 경로 -->
+    <path class="side-map-light"
+        d="M 45 181 H 135 V 76 H 15 V 10"/>
+
+    <!-- 이동하는 빛: 닿기 방향 가지 -->
+    <path class="side-map-light"
+        d="M 45 181 V 626"/>
+
+
+
+        <!-- 1번 역: 건물 -->
+        <circle cx="45" cy="626" r="7"
+            class="side-map-station"
+            onclick="goToArtwork(0)"
+            style="cursor: pointer;"/>
+
+        <!-- 2번 역: 닿기 -->
+        <circle cx="45" cy="181" r="7"
+            class="side-map-station"
+            onclick="goToArtwork(1)"
+            style="cursor: pointer;"/>
+
+        <!-- 3번 역: 운동장 -->
+        <circle cx="135" cy="181" r="7"
+            class="side-map-station"
+            onclick="goToArtwork(2)"
+            style="cursor: pointer;"/>
+
+        <!-- 4번 역: 벤치 -->
+        <circle cx="135" cy="76" r="7"
+            class="side-map-station"
+            onclick="goToArtwork(3)"
+            style="cursor: pointer;"/>
+
+        <!-- 5번 역: 커튼 -->
+        <circle cx="15" cy="76" r="7"
+            class="side-map-station"
+            onclick="goToArtwork(4)"
+            style="cursor: pointer;"/>
+
     </svg>
+
+
+
 
     <!-- 가운데 작품 이미지 -->
     <div class="artwork-container">
@@ -118,10 +174,14 @@
         <div class="detail-info">
             <h1 class="caption-title">닿기</h1>
             <p class="caption-text">작품 크기, 재료, 제작연도</p>
-            <a class="caption-link"
+            <a class="caption-link instagram-link"
                href="#"
                target="_blank"
                rel="noopener noreferrer">@oneq_ery</a>
+            <a class="caption-link report-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer">작품 기록</a>
         </div>
     </div>
 
@@ -235,6 +295,7 @@ function updateMovingLight() {
     const light = document.querySelector('#moving-light');
     const containerRect = container.getBoundingClientRect();
 
+    // 각 작품의 실제 중앙 좌표 계산
     const centers = Array.from(artworks).map(artwork => {
         const rect = artwork.getBoundingClientRect();
 
@@ -245,15 +306,17 @@ function updateMovingLight() {
 
     if (!centers.length) return;
 
+    // 현재 화면 중앙의 콘텐츠 좌표
     const currentCenter =
         containerRect.left
         + container.scrollLeft
         + container.clientWidth / 2;
 
+    let x = centers[0];
     let progress = 0;
     let artworkIndex = 0;
-    let x = centers[0];
 
+    // 현재 위치가 어느 두 역 사이인지 계산
     for (let i = 0; i < centers.length - 1; i++) {
         if (currentCenter >= centers[i]
             && currentCenter <= centers[i + 1]) {
@@ -263,6 +326,7 @@ function updateMovingLight() {
                 / (centers[i + 1] - centers[i]);
 
             artworkIndex = i;
+
             x = centers[i]
                 + (centers[i + 1] - centers[i]) * progress;
 
@@ -275,16 +339,14 @@ function updateMovingLight() {
         }
     }
 
-    if (currentCenter <= centers[0]) {
-        artworkIndex = 0;
-        progress = 0;
-    }
-
+    // 마지막 역에 도착한 경우
     if (currentCenter >= centers[centers.length - 1]) {
         artworkIndex = centers.length - 1;
         progress = 1;
+        x = centers[centers.length - 1];
     }
 
+    // 위쪽 가로 노선도의 빛
     const length = 40 * Math.min(progress, 1 - progress) * 2;
 
     if (light) {
@@ -294,33 +356,18 @@ function updateMovingLight() {
     }
 
     // 왼쪽 세로 노선도의 이동하는 빛
-    const sideLight = document.querySelector(
+    const sideLights = document.querySelectorAll(
         '.black-light-side-map .side-map-light'
     );
 
-    if (sideLight) {
+    const mainLight = sideLights[0];
+    const branchLight = sideLights[1];
+
+    // 두 빛의 경로를 각각 제어
+    function moveSideLight(sideLight, position, sideLength) {
+        if (!sideLight) return;
+
         const totalLength = sideLight.getTotalLength();
-
-        const stationDistances = [0, 58, 116, 270, 315];
-
-        const currentIndex = Math.min(
-            artworkIndex,
-            stationDistances.length - 2
-        );
-
-        const segmentProgress =
-            artworkIndex === centers.length - 1
-                ? 1
-                : progress;
-
-        const position =
-            stationDistances[currentIndex]
-            + (stationDistances[currentIndex + 1]
-                - stationDistances[currentIndex])
-            * segmentProgress;
-
-        const sideLength =
-            40 * Math.min(segmentProgress, 1 - segmentProgress) * 2;
 
         sideLight.style.strokeDasharray =
             `${sideLength} ${totalLength}`;
@@ -328,7 +375,48 @@ function updateMovingLight() {
         sideLight.style.strokeDashoffset =
             -(position - sideLength / 2);
 
-        sideLight.style.opacity = sideLength < 2 ? 0 : 1;
+        sideLight.style.opacity =
+            sideLength < 2 ? 0 : 1;
+    }
+
+    // 기본적으로 두 빛을 숨김
+    if (mainLight) mainLight.style.opacity = 0;
+    if (branchLight) branchLight.style.opacity = 0;
+
+    // 닿기 → 건물: 아래쪽 가지 노선
+    if (artworkIndex === 0) {
+        const totalLength = branchLight
+            ? branchLight.getTotalLength()
+            : 0;
+
+        const position =
+            totalLength * (1 - progress) ;
+
+        const sideLength =
+            40 * Math.min(progress, 1 - progress) * 2;
+
+        moveSideLight(branchLight, position, sideLength);
+    }
+
+    // 건물 → 운동장 → 벤치 → 커튼: 메인 노선
+    else {
+        const stationDistances = [0, 0, 90, 195, 315];
+
+        const currentIndex = Math.min(
+            artworkIndex,
+            stationDistances.length - 2
+        );
+
+        const position =
+            stationDistances[currentIndex]
+            + (stationDistances[currentIndex + 1]
+                - stationDistances[currentIndex])
+            * progress;
+
+        const sideLength =
+            40 * Math.min(progress, 1 - progress) * 2;
+
+        moveSideLight(mainLight, position, sideLength);
     }
 }
 
@@ -413,33 +501,38 @@ function updateActiveArtwork() {
         }
     });
 
-const artworkInfo = {
-    "black_light-1": {
-        title: "닿기",
-        size: "74 x 90cm, 장지에 분채, 흑연, 2023",
-        link: "https://www.instagram.com/p/DeuWRfdn0Q_/"
-    },
-    "black_light-2": {
-        title: "건물",
-        size: "105 x 50cm, 장지에 분채, 흑연, 2025",
-        link: ""
-    },
-    "black_light-3": {
-        title: "운동장",
-        size: "53 x 117cm, 장지에 분채, 흑연, 2025",
-        link: ""
-    },
-    "black_light-4": {
-        title: "벤치",
-        size: "47.5 x 150cm, 장지에 분채, 흑연, 2025",
-        link: ""
-    },
-    "black_light-5": {
-        title: "커튼",
-        size: "?cm, 견에 분채, 흑연, 20025-ing",
-        link: ""
-    }
-};
+    const artworkInfo = {
+        "black_light-1": {
+            title: "닿기",
+            size: "74 x 90cm, 장지에 분채, 흑연, 2023",
+            instagramLink: "https://www.instagram.com/p/DeuWRfdn0Q_/",
+            reportLink: ""
+        },
+        "black_light-2": {
+            title: "건물",
+            size: "105 x 50cm, 장지에 분채, 흑연, 2025",
+            instagramLink: "",
+            reportLink: ""
+        },
+        "black_light-3": {
+            title: "운동장",
+            size: "53 x 117cm, 장지에 분채, 흑연, 2025",
+            instagramLink: "",
+            reportLink: ""
+        },
+        "black_light-4": {
+            title: "벤치",
+            size: "47.5 x 150cm, 장지에 분채, 흑연, 2025",
+            instagramLink: "",
+            reportLink: ""
+        },
+        "black_light-5": {
+            title: "커튼",
+            size: "?cm, 견에 분채, 흑연, 20025-ing",
+            instagramLink: "",
+            reportLink: ""
+        }
+    };
 
     function updateArtworkCaption() {
         const activeArtwork = document.querySelector('.artwork.active');
@@ -453,13 +546,23 @@ const artworkInfo = {
         document.querySelector('.caption-title').textContent = info.title;
         document.querySelector('.caption-text').textContent = info.size;
 
-        const link = document.querySelector('.caption-link');
+        const instagramLink = document.querySelector('.instagram-link');
+        const reportLink = document.querySelector('.report-link');
 
-        if (info.link) {
-            link.href = info.link;
-            link.style.display = 'inline';
+        // 인스타그램 링크
+        if (info.instagramLink) {
+            instagramLink.href = info.instagramLink;
+            instagramLink.style.display = 'inline';
         } else {
-            link.style.display = 'none';
+            instagramLink.style.display = 'none';
+        }
+
+        // 작품 기록 링크
+        if (info.reportLink) {
+            reportLink.href = info.reportLink;
+            reportLink.style.display = 'inline';
+        } else {
+            reportLink.style.display = 'none';
         }
     }
 
@@ -568,7 +671,11 @@ window.addEventListener("load", () => {
     });
 });
 
-
+// 메인페이지로 바로 이동
+function transitionToMain() {
+    window.location.href = "../index.html";
+    return false;
+}
 
 
 window.addEventListener('load', () => {
