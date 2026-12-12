@@ -37,37 +37,49 @@
                 style="filter: drop-shadow(0 0 5px #f5c542);"/>
 
             <!-- 역 1 -->
-            <g class="map-station">
+            <g class="map-station"
+               onclick="goToArtwork(0)"
+               style="cursor: pointer;">
                 <circle cx="0" cy="35" r="7"/>
                 <text x="0" y="65">바라보기</text>
             </g>
 
             <!-- 역 2 -->
-            <g class="map-station">
+            <g class="map-station"
+               onclick="goToArtwork(1)"
+               style="cursor: pointer;">
                 <circle cx="0" cy="35" r="7"/>
                 <text x="0" y="65">덮히기</text>
             </g>
 
             <!-- 역 3 -->
-            <g class="map-station">
+            <g class="map-station"
+               onclick="goToArtwork(2)"
+               style="cursor: pointer;">
                 <circle cx="0" cy="35" r="7"/>
                 <text x="0" y="65">더하기</text>
             </g>
 
             <!-- 역 4 -->
-            <g class="map-station">
+            <g class="map-station"
+               onclick="goToArtwork(3)"
+               style="cursor: pointer;">
                 <circle cx="0" cy="35" r="7"/>
                 <text x="0" y="65">떠올리기</text>
             </g>
 
             <!-- 역 5 -->
-            <g class="map-station">
+            <g class="map-station"
+               onclick="goToArtwork(4)"
+               style="cursor: pointer;">
                 <circle cx="0" cy="35" r="7"/>
                 <text x="0" y="65">닿기</text>
             </g>
 
             <!-- 역 6 -->
-            <g class="map-station">
+            <g class="map-station"
+               onclick="goToArtwork(5)"
+               style="cursor: pointer;">
                 <circle cx="0" cy="35" r="7"/>
                 <text x="0" y="65">얽히기</text>
             </g>
@@ -80,36 +92,53 @@
 <div class="artwork-view">
 
     <!-- 왼쪽 세로 나무 노선도 -->
-    <svg class="tree-side-map" viewBox="0 0 130 650">
+<svg class="tree-side-map" viewBox="0 0 130 650">
 
-        <!-- 기본 노선 -->
-        <path class="side-map-line"
-            d="M 29 117 V 480 H 87 V 626"/>
+    <!-- 기본 노선 -->
+    <path class="side-map-line"
+        d="M 29 50 V 460 H 87 V 626"/>
 
-        <!-- 현재 역까지 이어지는 노란색 빛 -->
-        <path class="side-map-light"
-            d="M 87 626 V 480 H 29 V 234"/>
+    <!-- 현재 역까지 이어지는 노란색 빛 -->
+    <path class="side-map-light"
+        d="M 87 626 V 460 H 29 V 235"/>
 
+    <!-- 1번: 바라보기 -->
+    <circle cx="87" cy="626" r="7"
+            class="side-map-station"
+            onclick="goToArtwork(0)"
+            style="cursor: pointer;"/>
 
-        <!-- 1번: 바라보기 -->
-        <circle cx="87" cy="626" r="7" class="side-map-station"/>
+    <!-- 2번: 덮히기 -->
+    <circle cx="87" cy="460" r="7"
+            class="side-map-station"
+            onclick="goToArtwork(1)"
+            style="cursor: pointer;"/>
 
-        <!-- 2번: 덮히기 -->
-        <circle cx="87" cy="480" r="7" class="side-map-station"/>
+    <!-- 3번: 더하기 -->
+    <circle cx="29" cy="460" r="7"
+            class="side-map-station"
+            onclick="goToArtwork(2)"
+            style="cursor: pointer;"/>
 
-        <!-- 3번: 더하기 -->
-        <circle cx="29" cy="480" r="7" class="side-map-station"/>
+    <!-- 4번: 떠올리기 -->
+    <circle cx="29" cy="416" r="7"
+            class="side-map-station"
+            onclick="goToArtwork(3)"
+            style="cursor: pointer;"/>
 
-        <!-- 4번: 떠올리기 -->
-        <circle cx="29" cy="426" r="7" class="side-map-station"/>
+    <!-- 5번: 닿기 -->
+    <circle cx="29" cy="372" r="7"
+            class="side-map-station"
+            onclick="goToArtwork(4)"
+            style="cursor: pointer;"/>
 
-        <!-- 5번: 닿기 -->
-        <circle cx="29" cy="382" r="7" class="side-map-station"/>
+    <!-- 6번: 얽히기 -->
+    <circle cx="29" cy="235" r="7"
+            class="side-map-station"
+            onclick="goToArtwork(5)"
+            style="cursor: pointer;"/>
 
-        <!-- 6번: 얽히기 -->
-        <circle cx="29" cy="234" r="7" class="side-map-station"/>
-
-    </svg>
+</svg>
 
 
 
@@ -151,10 +180,14 @@
         <div class="detail-info">
             <h1 class="caption-title">바라보기</h1>
             <p class="caption-text">107 x 74.5cm, 순지에 수묵, 트레싱지, 2023.</p>
-            <a class="caption-link"
+            <a class="caption-link instagram-link"
             href="https://www.instagram.com/p/DeuW9dwn1WT/"
             target="_blank"
             rel="noopener noreferrer">@oneq_ery</a>
+            <a class="caption-link report-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer">작품 기록</a>
         </div>
     </div>
 
@@ -329,7 +362,7 @@ function updateMovingLight() {
         }
 
         // 실제 역 사이의 거리
-        const stationDistances = [0, 146, 204, 258, 302, 450];
+        const stationDistances = [0, 166, 224, 268, 312, 449];
 
         // 현재 두 역 사이에서 빛의 위치 계산
         const currentIndex = Math.min(
@@ -442,37 +475,43 @@ function updateActiveArtwork() {
         "tree-1": {
             title: "바라보기",
             size: "107 x 74.5cm, 순지에 수묵, 트레싱지, 2023",
-            link: "https://www.instagram.com/p/DeuW9dwn1WT/"
+            instagramLink: "https://www.instagram.com/p/DeuW9dwn1WT/",
+            reportLink: ""
         },
 
         "tree-2": {
             title: "덮히기",
             size: "72.7 x 72.7cm, 장지에 분채, 2023",
-            link: "https://www.instagram.com/p/DeuWBXiH7IH/"
+            instagramLink: "https://www.instagram.com/p/DeuWBXiH7IH/",
+            reportLink: ""
         },
 
         "tree-3": {
             title: "더하기",
             size: "76 x 122cm, 순지에 수묵, 건식, 2023",
-            link: "https://www.instagram.com/p/DeuWs6On7-8/"
+            instagramLink: "https://www.instagram.com/p/DeuWs6On7-8/",
+            reportLink: ""
         },
 
         "tree-4": {
             title: "떠올리기",
             size: "76 x 223cm, 순지에 수묵, 2023",
-            link: "https://www.instagram.com/p/DeuWcBoHyGd/"
+            instagramLink: "https://www.instagram.com/p/DeuWcBoHyGd/",
+            reportLink: ""
         },
 
         "tree-5": {
             title: "닿기",
             size: "74 x 90cm, 장지에 분채, 흑연, 2023",
-            link: "https://www.instagram.com/p/DeuWRfdn0Q_/"
+            instagramLink: "https://www.instagram.com/p/DeuWRfdn0Q_/",
+            reportLink: ""
         },
 
         "tree-6": {
             title: "얽히기",
             size: "50 x 105cm, 순지에 수묵, 2023",
-            link: "https://www.instagram.com/p/DeuVzV2H8Uy/"
+            instagramLink: "https://www.instagram.com/p/DeuVzV2H8Uy/",
+            reportLink: ""
         }
     };
 
@@ -490,13 +529,23 @@ function updateActiveArtwork() {
         document.querySelector('.caption-title').textContent = info.title;
         document.querySelector('.caption-text').textContent = info.size;
 
-        const link = document.querySelector('.caption-link');
+        const instagramLink = document.querySelector('.instagram-link');
+        const reportLink = document.querySelector('.report-link');
 
-        if (info.link) {
-            link.href = info.link;
-            link.style.display = 'inline';
+        // 인스타그램 링크
+        if (info.instagramLink) {
+            instagramLink.href = info.instagramLink;
+            instagramLink.style.display = 'inline';
         } else {
-            link.style.display = 'none';
+            instagramLink.style.display = 'none';
+        }
+
+        // 작품 기록 링크
+        if (info.reportLink) {
+            reportLink.href = info.reportLink;
+            reportLink.style.display = 'inline';
+        } else {
+            reportLink.style.display = 'none';
         }
     }
 
@@ -606,7 +655,11 @@ window.addEventListener("load", () => {
     });
 });
 
-
+// 메인페이지로 바로 이동
+function transitionToMain() {
+    window.location.href = "../index.html";
+    return false;
+}
 
 
 window.addEventListener('load', () => {
