@@ -35,25 +35,33 @@
             style="filter: drop-shadow(0 0 5px #f5c542);"/>
 
         <!-- 역 1 -->
-        <g class="map-station">
+        <g class="map-station"
+        onclick="goToArtwork(0)"
+        style="cursor: pointer;">
             <circle cx="0" cy="35" r="7"/>
             <text x="0" y="65">프로젝트_땅을 가르는 기준</text>
         </g>
 
         <!-- 역 2 -->
-        <g class="map-station">
+        <g class="map-station"
+        onclick="goToArtwork(1)"
+        style="cursor: pointer;">
             <circle cx="0" cy="35" r="7"/>
             <text x="0" y="65">소년이온다_영웅과 인간</text>
         </g>
 
         <!-- 역 3 -->
-        <g class="map-station">
+        <g class="map-station"
+        onclick="goToArtwork(2)"
+        style="cursor: pointer;">
             <circle cx="0" cy="35" r="7"/>
             <text x="0" y="65">빛나지 않아요_어떤 형태로든 앞으로 나가는</text>
         </g>
 
         <!-- 역 4 -->
-        <g class="map-station">
+        <g class="map-station"
+        onclick="goToArtwork(3)"
+        style="cursor: pointer;">
             <circle cx="0" cy="35" r="7"/>
             <text x="0" y="65">말의 고민_나비는 나비?</text>
         </g>
@@ -71,29 +79,45 @@
 <div class="artwork-view">
 
     <!-- 왼쪽 세로 감상 노선도 -->
-    <svg class="reflection-side-map" viewBox="0 0 180 400">
+    <svg class="reflection-side-map" viewBox="0 0 150 650">
 
         <!-- 기본 노선 -->
         <path class="side-map-line"
-            d="M 45 350 V 120 H 130"/>
+            d="M 15 500 V 50 H 135 V 626 H 15"/>
 
-        <!-- 이동하는 빛 -->
+        <!-- 현재 역까지 이어지는 노란색 빛 -->
         <path class="side-map-light"
-            d="M 45 350 V 120 H 130"/>
+            d="M 15 626 H 135 V 50 H 15"/>
 
-        <!-- 1번 -->
-        <circle cx="45" cy="350" r="7" class="side-map-station"/>
+        <!-- 1번: 프로젝트_땅을 가르는 기준 -->
+        <circle cx="15" cy="626" r="7"
+            class="side-map-station"
+            onclick="goToArtwork(0)"
+            style="cursor: pointer;"/>
 
-        <!-- 2번 -->
-        <circle cx="45" cy="120" r="7" class="side-map-station"/>
+        <!-- 2번: 소년이 온다_영웅과 인간 -->
+        <circle cx="135" cy="626" r="7"
+            class="side-map-station"
+            onclick="goToArtwork(1)"
+            style="cursor: pointer;"/>
 
-        <!-- 3번 -->
-        <circle cx="85" cy="120" r="7" class="side-map-station"/>
+        <!-- 3번: 빛나지 않아요_어떤 형태로든 앞으로 나가는 -->
+        <circle cx="135" cy="50" r="7"
+            class="side-map-station"
+            onclick="goToArtwork(2)"
+            style="cursor: pointer;"/>
 
-        <!-- 4번 -->
-        <circle cx="130" cy="120" r="7" class="side-map-station"/>
+        <!-- 4번: 말의 고민_나비는 나비? -->
+        <circle cx="15" cy="50" r="7"
+            class="side-map-station"
+            onclick="goToArtwork(3)"
+            style="cursor: pointer;"/>
 
     </svg>
+
+
+
+
 
     <!-- 가운데 작품 이미지 -->
     <div class="artwork-container">
@@ -126,14 +150,15 @@
         <div class="detail-info">
             <h1 class="caption-title">프로젝트_땅을 가르는 기준</h1>
             <p class="caption-text">작품 크기, 재료, 제작연도</p>
-            <a class="caption-link"
-                href="#"
-                target="_blank"
-                rel="noopener noreferrer">@oneq_ery</a>
-            <a class="caption-link"
-            href="../pdf/reflection_report.pdf"
+            <a class="caption-link instagram-link"
+            href="#"
             target="_blank"
-            rel="noopener noreferrer">작품 연구 보고서</a>
+            rel="noopener noreferrer">@oneq_ery</a>
+
+            <a class="caption-link report-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer">작품 기록</a>
         </div>
     </div>
 
@@ -292,8 +317,9 @@ function updateMovingLight() {
     if (sideLight) {
         const totalLength = sideLight.getTotalLength();
 
+
         // 실제 역 사이의 거리
-        const stationDistances = [0, 230, 270, 315];
+        const stationDistances = [0, 120, 696, 816];
 
         const currentIndex = Math.min(
             artworkIndex,
@@ -407,29 +433,33 @@ function updateActiveArtwork() {
         }
     });
 
-// 감상 작품별 정보
-const artworkInfo = {
-    "reflection-1": {
-        title: "프로젝트_땅을 가르는 기준",
-        size: "108 x 74.5, 혼합재료, 2023",
-        link: ""
-    },
-    "reflection-2": {
-        title: "소년이 온다_영웅과 인간",
-        size: "180 x 157.6cm, 장지에 분채, 2026",
-        link: ""
-    },
-    "reflection-3": {
-        title: "빛나지 않아요_어떤 형태로든 앞으로 나가는",
-        size: "02:12-, 애니메이션, 2025-ing",
-        link: ""
-    },
-    "reflection-4": {
-        title: "말의 고민_나비는 나비?",
-        size: "97 x 130cm, 장지에 분채, 종이, 2025-ing",
-        link: ""
-    }
-};
+    // 감상 작품별 정보
+    const artworkInfo = {
+        "reflection-1": {
+            title: "프로젝트_땅을 가르는 기준",
+            size: "108 x 74.5, 혼합재료, 2023",
+            instagramLink: "",
+            reportLink: "../pdf/reflection_report.pdf"
+        },
+        "reflection-2": {
+            title: "소년이 온다_영웅과 인간",
+            size: "180 x 157.6cm, 장지에 분채, 2026",
+            instagramLink: "",
+            reportLink: ""
+        },
+        "reflection-3": {
+            title: "빛나지 않아요_어떤 형태로든 앞으로 나가는",
+            size: "02:12-, 애니메이션, 2025-ing",
+            instagramLink: "",
+            reportLink: ""
+        },
+        "reflection-4": {
+            title: "말의 고민_나비는 나비?",
+            size: "97 x 130cm, 장지에 분채, 종이, 2025-ing",
+            instagramLink: "",
+            reportLink: ""
+        }
+    };
 
     // 현재 작품의 정보 표시
     function updateArtworkCaption() {
@@ -442,13 +472,23 @@ const artworkInfo = {
         document.querySelector('.caption-title').textContent = info.title;
         document.querySelector('.caption-text').textContent = info.size;
 
-        const link = document.querySelector('.caption-link');
+        const instagramLink = document.querySelector('.instagram-link');
+        const reportLink = document.querySelector('.report-link');
 
-        if (info.link) {
-            link.href = info.link;
-            link.style.display = 'inline';
+        // 인스타그램 링크
+        if (info.instagramLink) {
+            instagramLink.href = info.instagramLink;
+            instagramLink.style.display = 'inline';
         } else {
-            link.style.display = 'none';
+            instagramLink.style.display = 'none';
+        }
+
+        // 작품 기록 링크
+        if (info.reportLink) {
+            reportLink.href = info.reportLink;
+            reportLink.style.display = 'inline';
+        } else {
+            reportLink.style.display = 'none';
         }
     }
 
@@ -559,7 +599,11 @@ window.addEventListener("load", () => {
     });
 });
 
-
+// 메인페이지로 바로 이동
+function transitionToMain() {
+    window.location.href = "../index.html";
+    return false;
+}
 
 window.addEventListener('load', () => {
     updateActiveArtwork();
