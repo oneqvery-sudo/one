@@ -516,233 +516,6 @@
 
 
 
-<!-- 페이지 전환 모션 -->
-<div class="transition-screen">
-
-        <!-- 나무 시리즈 소개 -->
-    <div class="series-intro tree-series-intro">
-        <h2>나무</h2>
-        <p>
-            수묵화를 작업하며, 자연에서 느낀 편안함과 친밀감으로 나무를 작업의 대상으로 선택했다.
-            나무 시리즈는 먼저 주제를 정한 뒤, 나무의 부분이나 그림자와 같은 현상 중 주제와 연결되는 대상을 선택하고, 그 특징을 통해 주제를 드러내는 방식으로 진행된다.
-        </p>
-    </div>
-
-        <!-- 관계 시리즈 소개 -->
-    <div class="series-intro relation-series-intro">
-        <h2>관계</h2>
-        <p>
-            개별적으로 존재하는 것처럼 보이는 모든 존재가 보이지 않는 연결 속에서 서로 영향을 주고받는다는 생각을 표현했다.
-            대나무뿌리와 붉은실을 통해 인연의 연결을 드러내고, 함께 살아가는 세계의 의미를 담았다.
-        </p>
-    </div>
-
-    <!-- 검은빛 시리즈 소개 -->
-    <div class="series-intro black_light-series-intro">
-        <h2>검은빛</h2>
-        <p>
-            빛 자체를 표현했던 작업 에서 나아가, 빛이 드러나는 일상의 장면을 담았다.
-            다양한 색과 재료, 화면 구성을 활용해 평소 지나치기 쉬운 순간을 새롭게 바라보고, 그 안에 깃든 평화로움과 아름다움을 발견하고자 했다.
-        </p>
-    </div>
-
-    <!-- 음양 시리즈 소개 -->
-    <div class="series-intro yin-series-intro">
-        <h2>음양</h2>
-        <p>
-            자연에서 편안함과 위안을 느끼는 동시에 고립감과 두려움을 경험했던 경험은 서로 반대되는 감정이 공존하는 이유에 대한 관심으로 확장되었다.
-            이를 음양의 관계로 연결하고, 수묵화의 돌을 통해 표현하고자 했다.
-            단단한 표면의 돌은 양으로, 이끼가 낀 돌은 음으로 나타냈으며, 각기 다른 화면 구성과 배치를 통해 두 성질을 시각화했다.
-            이를 통해 결국 음과 양은 서로 반대되지만 분리된 존재가 아니라, 서로를 통해 드러나고 균형을 이루며 공존하는 관계임을 표현했다.
-        </p>
-    </div>
-
-    <!-- 검은화면 시리즈 소개 -->
-    <div class="series-intro black-screen-series-intro">
-        <h2>검은화면</h2>
-        <p>
-            일상의 빛을 표현했던 '검은빛'에서 확장해 검은 화면 위에 생명의 존재와 탄생 가능성을 표현했다.
-            흑연의 반사로 드러나는 형상과 반복되는 선을 통해 관찰이란 나와 세계가 관계를 맺고 서로를 이해하는 과정임을 나타냈다.
-        </p>
-    </div>
-
-    <!-- 감상 시리즈 소개 -->
-    <div class="series-intro reflection-series-intro">
-        <h2>감상</h2>
-        <p>
-            작품을 통해 생각을 전달하는 방식에 대한 고민에서 출발해, 문학책을 읽고 느낀 감정과 감각을 시각화하는 프로젝트를 진행했다.
-            전달 대상을 고려해 내용을 단순화하고, 작품을 통해 독서 경험과 책에 대한 호기심을 전하고자 했다.
-        </p>
-    </div>
-
-
-    
-        <!-- 관계 노선도 -->
-    <svg class="relation-transition" viewBox="336 227 300 300">
-
-        <path class="base-line"
-            d="M 521 464 L 474 369 L 452 329 L 452 260"/>
-
-        <path class="light-line"
-            d="M 521 464 L 474 369 L 452 329 L 452 260"/>
-
-        <circle cx="521" cy="464" r="7" class="start-point"/>
-        <circle cx="494" cy="409" r="7" class="station-point"/>
-        <circle cx="474" cy="369" r="7" class="station-point"/>
-        <circle cx="452" cy="329" r="7" class="station-point"/>
-        <circle cx="452" cy="290" r="7" class="end-point"/>
-
-    </svg>
-
-
-
-        <!-- 나무 노선도 -->
-    <svg class="tree-transition" viewBox="260 380 650 130">
-
-        <path class="base-line"
-            d="M 377 409 H 740 V 467 H 886"/>
-
-        <!-- 1번 역에서 6번 역 방향으로 빛이 이동하도록 반대로 설정 -->
-        <path class="light-line"
-            d="M 886 467 H 740 V 409 H 494"/>
-
-        <!-- 1번: 바라보기 -->
-        <circle cx="886" cy="467" r="7" class="start-point"/>
-
-        <!-- 2번: 덮히기 -->
-        <circle cx="740" cy="467" r="7" class="station-point"/>
-
-        <!-- 3번: 더하기 -->
-        <circle cx="740" cy="409" r="7" class="station-point"/>
-
-        <!-- 4번: 떠올리기 -->
-        <circle cx="686" cy="409" r="7" class="station-point"/>
-
-        <!-- 5번: 닿기 -->
-        <circle cx="642" cy="409" r="7" class="station-point"/>
-
-        <!-- 6번: 얽히기 -->
-        <circle cx="494" cy="409" r="7" class="end-point"/>
-
-    </svg>
-
-
-        <!-- 검은빛 노선도 -->
-    <svg class="black-transition" viewBox="380 180 330 250">
-
-        <path class="base-line"
-            d="M 642 409 V 239 H 694 V 201 H 408"/>
-
-        <path class="light-line"
-            d="M 642 409 V 239 H 694 V 201 H 408"/>
-
-        <!-- 1번 닿기 -->
-        <circle cx="642" cy="409" r="7" class="start-point"/>
-
-        <!-- 2번 건물 -->
-        <circle cx="642" cy="239" r="7" class="station-point"/>
-
-        <!-- 3번 운동장 -->
-        <circle cx="694" cy="239" r="7" class="station-point"/>
-
-        <!-- 4번 벤치 -->
-        <circle cx="694" cy="201" r="7" class="station-point"/>
-
-        <!-- 5번 커튼 -->
-        <circle cx="408" cy="201" r="7" class="end-point"/>
-
-    </svg>
-
-        <!-- 음양 노선도 -->
-    <svg class="yin-transition" viewBox="450 310 320 350">
-
-        <path class="base-line"
-            d="M 467 640 L 635 449 H 686 V 375 L 747 329"/>
-
-        <!-- 1번에서 12번 방향으로 빛이 이동 -->
-        <path class="light-line"
-            d="M 747 329 L 686 375 V 409 V 449 H 661 H 635 L 611 476 L 587 504 L 563 531 L 539 558 L 515 585 L 491 613"/>
-
-        <!-- 1번: 쉼 -->
-        <circle cx="747" cy="329" r="7" class="start-point"/>
-
-        <!-- 2번: 형제자매 -->
-        <circle cx="686" cy="375" r="7" class="station-point"/>
-
-        <!-- 3번: 떠올리기 -->
-        <circle cx="686" cy="409" r="7" class="station-point"/>
-
-        <!-- 4번: 우울 -->
-        <circle cx="686" cy="449" r="7" class="station-point"/>
-
-        <!-- 5번: 집중 -->
-        <circle cx="661" cy="449" r="7" class="station-point"/>
-
-        <!-- 6번: 쌍둥이 -->
-        <circle cx="635" cy="449" r="7" class="station-point"/>
-
-        <!-- 7번: 독자 -->
-        <circle cx="611" cy="476" r="7" class="station-point"/>
-
-        <!-- 8번: 얼굴 -->
-        <circle cx="587" cy="504" r="7" class="station-point"/>
-
-        <!-- 9번: 군중 -->
-        <circle cx="563" cy="531" r="7" class="station-point"/>
-
-        <!-- 10번: 죽음 -->
-        <circle cx="539" cy="558" r="7" class="station-point"/>
-
-        <!-- 11번: 사진 -->
-        <circle cx="515" cy="585" r="7" class="station-point"/>
-
-        <!-- 12번: 숲0 -->
-        <circle cx="491" cy="613" r="7" class="end-point"/>
-
-    </svg>
-
-        <!--검은화면-->
-    <svg class="black-screen-transition" viewBox="540 140 130 120">
-
-        <path class="base-line"
-            d="M 565 234 V 161 H 645"/>
-
-        <path class="light-line"
-            d="M 565 234 V 161 H 645"/>
-
-        <!-- 1번 관찰 -->
-        <circle cx="565" cy="234" r="7" class="start-point"/>
-
-        <!-- 2번 도출 -->
-        <circle cx="565" cy="161" r="7" class="station-point"/>
-
-        <!-- 3번 탐색 -->
-        <circle cx="605" cy="161" r="7" class="station-point"/>
-
-        <!-- 4번 확장 -->
-        <circle cx="645" cy="161" r="7" class="end-point"/>
-
-    </svg>
-
-        <!-- 감상 -->
-    <svg class="reflection-transition" viewBox="120 100 710 580">
-        <path class="base-line"
-            d="M 140 657 H 811 V 118 H 376"/>
-        <path class="light-line"
-            d="M 140 657 H 811 V 118 H 376"/>
-
-        <circle cx="140" cy="657" r="7" class="start-point"/>
-        <circle cx="811" cy="657" r="7" class="station-point"/>
-        <circle cx="811" cy="118" r="7" class="station-point"/>
-        <circle cx="376" cy="118" r="7" class="end-point"/>
-    </svg>
-
-
-
-        <!-- 노선도 간 글 -->
-    <div class="transition-caption"></div>
-
-</div>
 
 
 
@@ -811,6 +584,11 @@ function hideIntroText() {
     if (intro) {
         intro.classList.add("hidden");
     }
+}
+
+// 서브페이지 바로 이동
+function transitionTo(url, stationNumber) {
+    window.location.href = url;
 }
 
 
@@ -906,10 +684,6 @@ window.addEventListener("load", () => {
 
 </script>
 
-
-
-
-<div class="page-enter-overlay"></div>
 
 </body>
 </html>
