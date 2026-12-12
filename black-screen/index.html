@@ -35,25 +35,33 @@
             style="filter: drop-shadow(0 0 5px #f5c542);"/>
 
         <!-- 역 1 -->
-        <g class="map-station">
+        <g class="map-station"
+            onclick="goToArtwork(0)"
+            style="cursor: pointer;">
             <circle cx="0" cy="35" r="7"/>
             <text x="0" y="65">관찰</text>
         </g>
 
         <!-- 역 2 -->
-        <g class="map-station">
+        <g class="map-station"
+            onclick="goToArtwork(1)"
+            style="cursor: pointer;">
             <circle cx="0" cy="35" r="7"/>
             <text x="0" y="65">도출</text>
         </g>
 
         <!-- 역 3 -->
-        <g class="map-station">
+        <g class="map-station"
+            onclick="goToArtwork(2)"
+            style="cursor: pointer;">
             <circle cx="0" cy="35" r="7"/>
             <text x="0" y="65">탐색</text>
         </g>
 
         <!-- 역 4 -->
-        <g class="map-station">
+        <g class="map-station"
+            onclick="goToArtwork(3)"
+            style="cursor: pointer;">
             <circle cx="0" cy="35" r="7"/>
             <text x="0" y="65">확장</text>
         </g>
@@ -68,30 +76,39 @@
 <!-- 작품 감상 영역 -->
 <div class="artwork-view">
 
+
     <!-- 왼쪽 검은화면 노선도 -->
-    <svg class="black-screen-side-map" viewBox="0 0 130 180">
+    <svg class="black-screen-side-map" viewBox="0 0 150 650">
 
         <path class="side-map-line"
-            d="M 35 155 V 65 H 120"/>
+            d="M 0 100 H 90 V 450 H 90 V 540"/>
 
         <path class="side-map-light"
-            d="M 35 155 V 65 H 120"/>
+            d="M 0 100 H 90 V 450 H 90 V 540"/>
 
         <!-- 1번 관찰 -->
-        <circle cx="35" cy="155" r="6"
-                class="side-map-station"/>
+        <circle cx="0" cy="100" r="6"
+                class="side-map-station"
+                onclick="goToArtwork(0)"
+                style="cursor: pointer;"/>
 
         <!-- 2번 도출 -->
-        <circle cx="35" cy="65" r="6"
-                class="side-map-station"/>
+        <circle cx="90" cy="100" r="6"
+                class="side-map-station"
+                onclick="goToArtwork(1)"
+                style="cursor: pointer;"/>
 
         <!-- 3번 탐색 -->
-        <circle cx="70" cy="65" r="6"
-                class="side-map-station"/>
+        <circle cx="90" cy="275" r="6"
+                class="side-map-station"
+                onclick="goToArtwork(2)"
+                style="cursor: pointer;"/>
 
         <!-- 4번 확장 -->
-        <circle cx="105" cy="65" r="6"
-                class="side-map-station"/>
+        <circle cx="90" cy="450" r="6"
+                class="side-map-station"
+                onclick="goToArtwork(3)"
+                style="cursor: pointer;"/>
 
     </svg>
 
@@ -121,10 +138,14 @@
         <div class="detail-info">
             <h1 class="caption-title">관찰</h1>
             <p class="caption-text">작품 크기, 재료, 제작연도</p>
-            <a class="caption-link"
+            <a class="caption-link instagram-link"
                 href="#"
                 target="_blank"
                 rel="noopener noreferrer">@oneq_ery</a>
+            <a class="caption-link report-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer">작품 기록</a>
         </div>
     </div>
 
@@ -304,7 +325,7 @@ function updateMovingLight() {
         const totalLength = sideLight.getTotalLength();
 
         // 실제 노선의 역 사이 거리
-        const stationDistances = [0, 230, 270, 315];
+        const stationDistances = [0, 90, 275, 450];
 
         const currentIndex = Math.min(
             artworkIndex,
@@ -420,22 +441,26 @@ function updateActiveArtwork() {
         "black_screen-1": {
             title: "관찰",
             size: "160 x 296cm, 장지에 분채, 수묵, 흑연, 2024",
-            link: ""
+            instagramLink: "",
+            reportLink: ""
         },
         "black_screen-2": {
             title: "도출",
             size: "30 X 30 X 16cm, 화판에 모델링페이스트, 먹물, 한지, 철사, 샤프심, 지점토, 2024",
-            link: ""
+            instagramLink: "",
+            reportLink: ""
         },
         "black_screen-3": {
             title: "탐색",
             size: "149 x 206cm, 장지에 분채, 수묵, 흑연, 파스텔, 2025",
-            link: ""
+            instagramLink: "",
+            reportLink: ""
         },
         "black_screen-4": {
             title: "확장",
             size: "55 x 44cm, 장지에 분채, 수묵, 흑연, 2026-ing",
-            link: ""
+            instagramLink: "",
+            reportLink: ""
         }
     };
 
@@ -450,13 +475,23 @@ function updateActiveArtwork() {
         document.querySelector('.caption-title').textContent = info.title;
         document.querySelector('.caption-text').textContent = info.size;
 
-        const link = document.querySelector('.caption-link');
+        const instagramLink = document.querySelector('.instagram-link');
+        const reportLink = document.querySelector('.report-link');
 
-        if (info.link) {
-            link.href = info.link;
-            link.style.display = 'inline';
+        // 인스타그램 링크
+        if (info.instagramLink) {
+            instagramLink.href = info.instagramLink;
+            instagramLink.style.display = 'inline';
         } else {
-            link.style.display = 'none';
+            instagramLink.style.display = 'none';
+        }
+
+        // 작품 기록 링크
+        if (info.reportLink) {
+            reportLink.href = info.reportLink;
+            reportLink.style.display = 'inline';
+        } else {
+            reportLink.style.display = 'none';
         }
     }
 
@@ -566,7 +601,11 @@ window.addEventListener("load", () => {
     });
 });
 
-
+// 메인페이지로 바로 이동
+function transitionToMain() {
+    window.location.href = "../index.html";
+    return false;
+}
 
 
 window.addEventListener('load', () => {
