@@ -36,31 +36,41 @@
 
         <!-- 역 1 -->
         <g class="map-station">
-            <circle cx="0" cy="35" r="7"/>
+            <circle cx="0" cy="35" r="7"
+                    onclick="goToArtwork(0)"
+                    style="cursor: pointer;"/>
             <text x="0" y="65">얽히기</text>
         </g>
 
         <!-- 역 2 -->
         <g class="map-station">
-            <circle cx="0" cy="35" r="7"/>
+            <circle cx="0" cy="35" r="7"
+                    onclick="goToArtwork(1)"
+                    style="cursor: pointer;"/>
             <text x="0" y="65">관계</text>
         </g>
 
         <!-- 역 3 -->
         <g class="map-station">
-            <circle cx="0" cy="35" r="7"/>
+            <circle cx="0" cy="35" r="7"
+                    onclick="goToArtwork(2)"
+                    style="cursor: pointer;"/>
             <text x="0" y="65">관계_시간</text>
         </g>
 
         <!-- 역 4 -->
         <g class="map-station">
-            <circle cx="0" cy="35" r="7"/>
+            <circle cx="0" cy="35" r="7"
+                    onclick="goToArtwork(3)"
+                    style="cursor: pointer;"/>
             <text x="0" y="65">관계_낙하</text>
         </g>
 
         <!-- 역 5 -->
         <g class="map-station">
-            <circle cx="0" cy="35" r="7"/>
+            <circle cx="0" cy="35" r="7"
+                    onclick="goToArtwork(4)"
+                    style="cursor: pointer;"/>
             <text x="0" y="65">관계_침전</text>
         </g>
 
@@ -73,45 +83,62 @@
 
 <div class="artwork-view">
 
-    <!-- 왼쪽 세로 관계 노선도 -->
-    <svg class="relation-side-map" viewBox="0 0 130 650">
+<!-- 왼쪽 관계 노선도 -->
+<svg class="relation-side-map" viewBox="0 0 150 650">
 
-        <!-- 기본 노선 -->
-        <path class="side-map-line"
-            d="M 45 117 V 530 H 90 V 626"/>
+    <!-- 기본 노선 -->
+    <path class="side-map-line"
+        d="M 135 550 L 105 440 L 75 330 L 45 220 L 45 100"/>
 
-        <!-- 이동하는 빛 -->
-        <path class="side-map-light"
-            d="M 90 626 V 530 H 45 V 117"/>
+    <!-- 이동하는 빛 -->
+    <path class="side-map-light"
+        d="M 135 550 L 105 440 L 75 330 L 45 220 L 45 100"/>   
 
-        <!-- 1번: 얽히기 -->
-        <circle cx="90" cy="626" r="7" class="side-map-station"/>
 
-        <!-- 2번: 관계 -->
-        <circle cx="90" cy="530" r="7" class="side-map-station"/>
+    <!-- 관계 -->
+    <circle cx="135" cy="550" r="7"
+            class="side-map-station"
+            onclick="goToArtwork(0)"
+            style="cursor: pointer;"/>
 
-        <!-- 3번: 관계_시간 -->
-        <circle cx="45" cy="530" r="7" class="side-map-station"/>
+    <!-- 얽히기 -->
+    <circle cx="105" cy="440" r="7"
+            class="side-map-station"
+            onclick="goToArtwork(1)"
+            style="cursor: pointer;"/>
 
-        <!-- 4번: 관계_낙하 -->
-        <circle cx="45" cy="320" r="7" class="side-map-station"/>
+    <!-- 관계_시간 -->
+    <circle cx="75" cy="330" r="7"
+            class="side-map-station"
+            onclick="goToArtwork(2)"
+            style="cursor: pointer;"/>
 
-        <!-- 5번: 관계_침전 -->
-        <circle cx="45" cy="117" r="7" class="side-map-station"/>
+    <!-- 관계_낙하 -->
+    <circle cx="45" cy="220" r="7"
+            class="side-map-station"
+            onclick="goToArtwork(3)"
+            style="cursor: pointer;"/>
 
-    </svg>
+    <!-- 관계_침전 -->
+    <circle cx="45" cy="100" r="7"
+            class="side-map-station"
+            onclick="goToArtwork(4)"
+            style="cursor: pointer;"/>
+
+</svg>
 
 
 
     <!--작품이미지-->
     <div class="artwork-container">
-        <div class="artwork" id="relation-2">
-                <img src="../tree/images/tree6.png" alt="얽히기">
-        </div>        
-
+       
         <div class="artwork" id="relation-1">
                 <img src="images/relation1.jpg" alt="관계">
         </div>
+
+        <div class="artwork" id="relation-2">
+                <img src="../tree/images/tree6.png" alt="얽히기">
+        </div> 
 
         <div class="artwork" id="relation-3">
                 <img src="images/relation2.jpg" alt="관계_시간">
@@ -135,10 +162,14 @@
         <div class="detail-info">
             <h1 class="caption-title"></h1>
             <p class="caption-text"></p>
-            <a class="caption-link"
+            <a class="caption-link instagram-link"
             href="https://www.instagram.com/p/DeuW9dwn1WT/"
             target="_blank"
             rel="noopener noreferrer">@oneq_ery</a>
+            <a class="caption-link report-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer">작품 기록</a>
         </div>
     </div>
 </div>
@@ -290,57 +321,61 @@ function updateMovingLight() {
 
     
 
-    // 왼쪽 세로 관계 노선도의 이동하는 빛
-    const sideLight = document.querySelector(
-        '.relation-side-map .side-map-light'
+// 왼쪽 세로 노선도의 이동하는 빛
+const sideLight = document.querySelector('.side-map-light');
+
+if (sideLight) {
+    const totalLength = sideLight.getTotalLength();
+
+    // 현재 두 작품 사이의 진행 위치
+    const artworkIndex = centers.findIndex((center, index) =>
+        index < centers.length - 1 &&
+        currentCenter >= center &&
+        currentCenter <= centers[index + 1]
     );
 
-    if (sideLight) {
-        const totalLength = sideLight.getTotalLength();
+    let routeProgress = 0;
 
-        // 관계 노선도의 각 역까지 거리
-        const stationDistances = [0, 96, 141, 351, 554];
-
-        const artworkIndex = centers.findIndex((center, index) =>
-            index < centers.length - 1 &&
-            currentCenter >= center &&
-            currentCenter <= centers[index + 1]
-        );
-
-        let routeProgress = 0;
-
-        if (artworkIndex !== -1) {
-            routeProgress = artworkIndex + progress;
-        } else if (currentCenter >= centers[centers.length - 1]) {
-            routeProgress = artworks.length - 1;
-        }
-
-        const currentIndex = Math.min(
-            Math.floor(routeProgress),
-            stationDistances.length - 2
-        );
-
-        const segmentProgress = routeProgress >= artworks.length - 1
-            ? 1
-            : routeProgress - currentIndex;
-
-        const position =
-            stationDistances[currentIndex]
-            + (stationDistances[currentIndex + 1]
-                - stationDistances[currentIndex])
-            * segmentProgress;
-
-        const sideLength =
-            40 * Math.min(segmentProgress, 1 - segmentProgress) * 2;
-
-        sideLight.style.strokeDasharray =
-            `${sideLength} ${totalLength}`;
-
-        sideLight.style.strokeDashoffset =
-            -(position - sideLength / 2);
-
-        sideLight.style.opacity = sideLength < 2 ? 0 : 1;
+    if (artworkIndex !== -1) {
+        routeProgress = artworkIndex + progress;
+    } else if (currentCenter >= centers[centers.length - 1]) {
+        routeProgress = artworks.length - 1;
     }
+
+    // 역 순서대로 누적 거리
+    const stationDistances = [0, 114.017, 228.035, 342.052, 462.052];
+
+    // 현재 위치한 구간
+    const currentIndex = Math.min(
+        Math.floor(routeProgress),
+        stationDistances.length - 2
+    );
+
+    const segmentProgress = Math.max(
+        0,
+        Math.min(1, routeProgress - currentIndex)
+    );
+
+    // 한 방향으로 이어지는 노선상의 위치
+    const position =
+        stationDistances[currentIndex]
+        + (stationDistances[currentIndex + 1] - stationDistances[currentIndex])
+        * segmentProgress;
+
+    // 역에 가까워지면 불빛이 짧아짐
+    const sideLength =
+        40 * Math.min(segmentProgress, 1 - segmentProgress) * 2;
+
+    sideLight.style.strokeDasharray =
+        `${sideLength} ${totalLength}`;
+
+    sideLight.style.strokeDashoffset =
+        -(position - sideLength / 2);
+
+    sideLight.style.opacity = sideLength < 2 ? 0 : 1;
+}
+
+
 }
 
 function updateMapPosition() {
@@ -431,31 +466,36 @@ function updateActiveArtwork() {
         "relation-2": {
             title: "얽히기",
             size: "50 x 105cm, 순지에 수묵, 2023",
-            link: "https://www.instagram.com/p/DeuW9dwn1WT/"
+            instagramLink: "https://www.instagram.com/p/DeuW9dwn1WT/",
+            reportLink: ""
         },
 
         "relation-1": {
             title: "관계",
             size: "78 x 78cm, 장지에 분채, 실, 2025",
-            link: ""
+            instagramLink: "",
+            reportLink: ""
         },
 
         "relation-3": {
             title: "관계_시간",
             size: "25 x 150cm, 견과 캔퍼스에 분채, 아크릴, 실, 2025",
-            link: ""
+            instagramLink: "",
+            reportLink: ""
         },
 
         "relation-4": {
             title: "관계_낙하",
             size: "52 x 25cm, 장지에 분채, 실, 2025-ing",
-            link: ""
+            instagramLink: "",
+            reportLink: ""
         },
 
         "relation-5": {
             title: "관계_침전",
             size: "Ø30cm, Ø20cm, 장지에 분채, 실, 2025-ng",
-            link: ""
+            instagramLink: "",
+            reportLink: ""
         }
     };
 
@@ -473,13 +513,23 @@ function updateActiveArtwork() {
         document.querySelector('.caption-title').textContent = info.title;
         document.querySelector('.caption-text').textContent = info.size;
 
-        const link = document.querySelector('.caption-link');
+        const instagramLink = document.querySelector('.instagram-link');
+        const reportLink = document.querySelector('.report-link');
 
-        if (info.link) {
-            link.href = info.link;
-            link.style.display = 'inline';
+        // 인스타그램 링크
+        if (info.instagramLink) {
+            instagramLink.href = info.instagramLink;
+            instagramLink.style.display = 'inline';
         } else {
-            link.style.display = 'none';
+            instagramLink.style.display = 'none';
+        }
+
+        // 작품 기록 링크
+        if (info.reportLink) {
+            reportLink.href = info.reportLink;
+            reportLink.style.display = 'inline';
+        } else {
+            reportLink.style.display = 'none';
         }
     }
 
@@ -592,7 +642,11 @@ window.addEventListener("load", () => {
     });
 });
 
-
+// 메인페이지로 바로 이동
+function transitionToMain() {
+    window.location.href = "../index.html";
+    return false;
+}
 
 
 window.addEventListener('load', () => {
