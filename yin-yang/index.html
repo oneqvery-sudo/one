@@ -35,73 +35,97 @@
 
             <!-- 역 1 -->
             <g class="map-station">
-                <circle cx="0" cy="35" r="7"/>
-                <text x="0" y="65">떠올리기</text>
+                <circle cx="0" cy="35" r="7"
+                    onclick="goToArtwork(0)"
+                    style="cursor: pointer;"/>
+                <text x="0" y="65">쉼</text>
             </g>
 
             <!-- 역 2 -->
             <g class="map-station">
-                <circle cx="0" cy="35" r="7"/>
-                <text x="0" y="65">쉼</text>
+                <circle cx="0" cy="35" r="7"
+                        onclick="goToArtwork(1)"
+                        style="cursor: pointer;"/>
+                <text x="0" y="65">형제자매</text>
             </g>
 
             <!-- 역 3 -->
             <g class="map-station">
-                <circle cx="0" cy="35" r="7"/>
-                <text x="0" y="65">형제자매</text>
+                <circle cx="0" cy="35" r="7"
+                        onclick="goToArtwork(2)"
+                        style="cursor: pointer;"/>
+                <text x="0" y="65">떠올리기</text>
             </g>
 
             <!-- 역 4 -->
             <g class="map-station">
-                <circle cx="0" cy="35" r="7"/>
+                <circle cx="0" cy="35" r="7"
+                        onclick="goToArtwork(3)"
+                        style="cursor: pointer;"/>
                 <text x="0" y="65">우울</text>
             </g>
 
             <!-- 역 5 -->
             <g class="map-station">
-                <circle cx="0" cy="35" r="7"/>
+                <circle cx="0" cy="35" r="7"
+                        onclick="goToArtwork(4)"
+                        style="cursor: pointer;"/>
                 <text x="0" y="65">집중</text>
             </g>
 
             <!-- 역 6 -->
             <g class="map-station">
-                <circle cx="0" cy="35" r="7"/>
+                <circle cx="0" cy="35" r="7"
+                        onclick="goToArtwork(5)"
+                        style="cursor: pointer;"/>
                 <text x="0" y="65">쌍둥이</text>
             </g>
 
             <!-- 역 7 -->
             <g class="map-station">
-                <circle cx="0" cy="35" r="7"/>
+                <circle cx="0" cy="35" r="7"
+                        onclick="goToArtwork(6)"
+                        style="cursor: pointer;"/>
                 <text x="0" y="65">독자</text>
             </g>
 
             <!-- 역 8 -->
             <g class="map-station">
-                <circle cx="0" cy="35" r="7"/>
+                <circle cx="0" cy="35" r="7"
+                        onclick="goToArtwork(7)"
+                        style="cursor: pointer;"/>
                 <text x="0" y="65">얼굴</text>
             </g>
 
             <!-- 역 9 -->
             <g class="map-station">
-                <circle cx="0" cy="35" r="7"/>
+                <circle cx="0" cy="35" r="7"
+                        onclick="goToArtwork(8)"
+                        style="cursor: pointer;"/>
                 <text x="0" y="65">군중</text>
             </g>
 
             <!-- 역 10 -->
             <g class="map-station">
-                <circle cx="0" cy="35" r="7"/>
+                <circle cx="0" cy="35" r="7"
+                        onclick="goToArtwork(9)"
+                        style="cursor: pointer;"/>
                 <text x="0" y="65">죽음</text>
             </g>
 
             <!-- 역 11 -->
             <g class="map-station">
-                <circle cx="0" cy="35" r="7"/>
+                <circle cx="0" cy="35" r="7"
+                        onclick="goToArtwork(10)"
+                        style="cursor: pointer;"/>
                 <text x="0" y="65">사진</text>
             </g>
 
             <!-- 역 12 -->
             <g class="map-station">
-                <circle cx="0" cy="35" r="7"/>
+                <circle cx="0" cy="35" r="7"
+                        onclick="goToArtwork(11)"
+                        style="cursor: pointer;"/>
                 <text x="0" y="65">숲0</text>
             </g>
 
@@ -115,36 +139,104 @@
 <div class="artwork-view">
 
     <!-- 왼쪽 세로 음양 노선도 -->
-    <svg class="yin-yang-side-map" viewBox="0 0 180 650">
-        <path class="side-map-line" d="M 45 610 V 80 H 130"/>
-        <path class="side-map-light" d="M 45 610 V 80 H 130"/>
+<svg class="yin-yang-side-map" viewBox="0 0 150 650">
 
-        <circle cx="45" cy="610" r="7" class="side-map-station"/>
-        <circle cx="45" cy="560" r="7" class="side-map-station"/>
-        <circle cx="45" cy="510" r="7" class="side-map-station"/>
-        <circle cx="45" cy="460" r="7" class="side-map-station"/>
-        <circle cx="45" cy="410" r="7" class="side-map-station"/>
-        <circle cx="45" cy="360" r="7" class="side-map-station"/>
-        <circle cx="45" cy="310" r="7" class="side-map-station"/>
-        <circle cx="45" cy="260" r="7" class="side-map-station"/>
-        <circle cx="45" cy="210" r="7" class="side-map-station"/>
-        <circle cx="45" cy="160" r="7" class="side-map-station"/>
-        <circle cx="85" cy="80" r="7" class="side-map-station"/>
-        <circle cx="130" cy="80" r="7" class="side-map-station"/>
-    </svg>
+    <!-- 기본 노선 -->
+    <path class="side-map-line"
+        d="M 15 626 L 47 224.5 H 117 V 101.2 L 135 50"/>
 
+    <!-- 이동하는 빛 -->
+    <path class="side-map-light"
+        d="M 15 626 L 47 224.5 H 117 V 101.2 L 135 50"/>
+
+    <!-- 쉼 -->
+    <circle cx="135" cy="50" r="7"
+            class="side-map-station"
+            onclick="goToArtwork(0)"
+            style="cursor: pointer;"/>
+
+    <!-- 형제자매 -->
+    <circle cx="117" cy="101.2" r="7"
+            class="side-map-station"
+            onclick="goToArtwork(1)"
+            style="cursor: pointer;"/>
+
+    <!-- 떠올리기 -->
+    <circle cx="117" cy="162.9" r="7"
+            class="side-map-station"
+            onclick="goToArtwork(2)"
+            style="cursor: pointer;"/>
+
+    <!-- 우울 -->
+    <circle cx="117" cy="224.5" r="7"
+            class="side-map-station"
+            onclick="goToArtwork(3)"
+            style="cursor: pointer;"/>
+
+    <!-- 집중 -->
+    <circle cx="82" cy="224.5" r="7"
+            class="side-map-station"
+            onclick="goToArtwork(4)"
+            style="cursor: pointer;"/>
+
+    <!-- 쌍둥이 -->
+    <circle cx="47" cy="224.5" r="7"
+            class="side-map-station"
+            onclick="goToArtwork(5)"
+            style="cursor: pointer;"/>
+
+    <!-- 독자 -->
+    <circle cx="42.08" cy="286.2" r="7"
+            class="side-map-station"
+            onclick="goToArtwork(6)"
+            style="cursor: pointer;"/>
+
+    <!-- 얼굴 -->
+    <circle cx="37.18" cy="347.6" r="7"
+            class="side-map-station"
+            onclick="goToArtwork(7)"
+            style="cursor: pointer;"/>
+
+    <!-- 군중 -->
+    <circle cx="32.29" cy="409" r="7"
+            class="side-map-station"
+            onclick="goToArtwork(8)"
+            style="cursor: pointer;"/>
+
+    <!-- 죽음 -->
+    <circle cx="27.39" cy="470.5" r="7"
+            class="side-map-station"
+            onclick="goToArtwork(9)"
+            style="cursor: pointer;"/>
+
+    <!-- 사진 -->
+    <circle cx="22.42" cy="532.9" r="7"
+            class="side-map-station"
+            onclick="goToArtwork(10)"
+            style="cursor: pointer;"/>
+
+    <!-- 숲0 -->
+    <circle cx="17.52" cy="594.4" r="7"
+            class="side-map-station"
+            onclick="goToArtwork(11)"
+            style="cursor: pointer;"/>
+
+</svg>
+
+
+    
     <!-- 가운데 작품 -->
     <div class="artwork-container">
-        <div class="artwork" id="yin-yang-3">
-            <img src="../tree/images/tree4.png" alt="떠올리기">
-        </div>
-
         <div class="artwork" id="yin_yang-1">
             <img src="images/yin_yang1.jpg" alt="쉼">
         </div>
 
         <div class="artwork" id="yin_yang-2">
             <img src="images/yin_yang2.jpg" alt="형제자매">
+        </div>
+
+        <div class="artwork" id="yin-yang-3">
+            <img src="../tree/images/tree4.png" alt="떠올리기">
         </div>
 
         <div class="artwork" id="yin_yang-4">
@@ -182,7 +274,7 @@
         <div class="artwork" id="yin_yang-12">
             <img src="images/yin_yang11.jpg" alt="숲0">
         </div>
-
+        
     </div>
 
     <!-- 오른쪽 작품 캡션 -->
@@ -365,8 +457,8 @@ function updateMovingLight() {
         const totalLength = sideLight.getTotalLength();
 
         const stationDistances = [
-            0, 50, 100, 150, 200, 250,
-            300, 350, 400, 450, 570, 615
+            650.3, 596.1, 534.4, 472.8, 437.8, 402.8,
+            340.9, 279.3, 217.7, 156.0, 93.4, 31.7
         ];
 
         const currentIndex = Math.min(
@@ -375,7 +467,7 @@ function updateMovingLight() {
         );
 
         const segmentProgress =
-            artworkIndex === centers.length - 1
+            currentCenter >= centers[centers.length - 1]
                 ? 1
                 : progress;
 
