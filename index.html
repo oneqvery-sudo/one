@@ -671,7 +671,7 @@ container.addEventListener("wheel", (e) => {
     if (e.deltaY < 0) {
         zoomFactor = Math.min(zoomFactor * 1.1, 1.5);
     } else {
-        zoomFactor = Math.max(zoomFactor / 1.1, 0.5);
+        zoomFactor = Math.max(zoomFactor / 1.1, 0.3);
     }
 
     updateMapSize();

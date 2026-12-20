@@ -633,6 +633,8 @@ body {
     font-weight: normal;
     margin: 0;
     line-height: 1.3;
+
+    white-space: pre-line;
 }
 
 /* 작품 크기 및 재료 */
