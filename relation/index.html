@@ -162,14 +162,21 @@
         <div class="detail-info">
             <h1 class="caption-title"></h1>
             <p class="caption-text"></p>
-            <a class="caption-link instagram-link"
-            href="https://www.instagram.com/p/DeuW9dwn1WT/"
-            target="_blank"
-            rel="noopener noreferrer">@oneq_ery</a>
-            <a class="caption-link report-link"
+
+            <p><a class="caption-link report-link"
             href="#"
             target="_blank"
-            rel="noopener noreferrer">작품 기록</a>
+            rel="noopener noreferrer"
+            title="작가노트 및 보고서_작품 설명 전문"
+            >작품 기록</a></p>
+
+            <p><a class="caption-link instagram-link"
+            href="https://www.instagram.com/p/DeuW9dwn1WT/"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="인스타그램_작품 간략 소개"
+            >@oneq_ery</a></p>
+        
         </div>
     </div>
 </div>
@@ -179,12 +186,12 @@
 
 <div class="map-buttons">
     <div class="left-buttons">
-        <a href="#" class="home-button" onclick="return transitionToMain()">MAIN</a>
-        <button class="first-button" onclick="goToArtwork(0)">처음</button>
+        <a href="#" class="home-button" onclick="return transitionToMain()">돌아가기</a>
+        <button class="first-button" onclick="goToArtwork(0)">처음 역</button>
     </div>
 
 
-    <button class="last-button" onclick="goToArtwork(4)">마지막</button>
+    <button class="last-button" onclick="goToArtwork(4)">마지막 역</button>
 
 </div>
 
@@ -392,6 +399,24 @@ function updateMapPosition() {
     svg.setAttribute('width', mapWidth);
     svg.setAttribute('viewBox', `0 0 ${mapWidth} 100`);
 
+    const textScale = Math.max(
+        0.7,
+        Math.min(window.innerWidth / 1920, 1.5)
+    );
+
+    stations.forEach(station => {
+        const text = station.querySelector('text');
+        const circle = station.querySelector('circle');
+
+        if (text) {
+            text.style.fontSize = `${14 * textScale}px`;
+        }
+
+        if (circle) {
+            circle.setAttribute('r', 7 * textScale);
+        }
+    });
+
 
     const centers = Array.from(artworks).map(artwork => {
     const rect = artwork.getBoundingClientRect();
@@ -474,28 +499,28 @@ function updateActiveArtwork() {
             title: "얽히기",
             size: "50 x 105cm, 순지에 수묵, 2023",
             instagramLink: "https://www.instagram.com/p/DeuW9dwn1WT/",
-            reportLink: "../pdf/tree6.pdf"
+            reportLink: "../pdf/relation2.pdf"
         },
 
         "relation-3": {
             title: "관계_시간",
             size: "25 x 150cm, 견과 캔퍼스에 분채, 아크릴, 실, 2025",
             instagramLink: "",
-            reportLink: "../pdf/relation2.pdf"
+            reportLink: "../pdf/relation3.pdf"
         },
 
         "relation-4": {
             title: "관계_낙하",
             size: "52 x 25cm, 장지에 분채, 실, 2025-ing",
             instagramLink: "",
-            reportLink: "../pdf/relation3.pdf"
+            reportLink: "../pdf/relation4.pdf"
         },
 
         "relation-5": {
             title: "관계_침전",
             size: "Ø30cm, Ø20cm, 장지에 분채, 실, 2025-ng",
             instagramLink: "",
-            reportLink: "../pdf/relation4.pdf"
+            reportLink: "../pdf/relation5.pdf"
         }
     };
 
@@ -657,10 +682,38 @@ window.addEventListener('load', () => {
 });
 
 window.addEventListener('resize', () => {
-    updateSpaces();
-    updateMovingLight();
-});
 
+    // 현재 선택된 작품 기억
+    const activeArtwork =
+        document.querySelector('.artwork.active') || artworks[0];
+
+    // 작품 양끝 여백 다시 계산
+    updateSpaces();
+
+    // 화면 크기에 따른 레이아웃 계산이 끝난 뒤 위치 재조정
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+
+            // 선택된 작품을 화면 중앙으로 이동
+            const containerRect = container.getBoundingClientRect();
+            const artworkRect = activeArtwork.getBoundingClientRect();
+
+            const containerCenter =
+                containerRect.left + container.clientWidth / 2;
+
+            const artworkCenter =
+                artworkRect.left + artworkRect.width / 2;
+
+            container.scrollLeft += artworkCenter - containerCenter;
+
+            // 작품, 노선도, 빛의 위치 다시 갱신
+            updateActiveArtwork();
+            updateMapPosition();
+            updateMovingLight();
+
+        });
+    });
+});
 
 
 
