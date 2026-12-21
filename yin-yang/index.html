@@ -282,14 +282,21 @@
         <div class="detail-info">
             <h1 class="caption-title">떠올리기</h1>
             <p class="caption-text">작품 크기, 재료, 제작연도</p>
-            <a class="caption-link instagram-link"
-               href="#"
-               target="_blank"
-               rel="noopener noreferrer">@oneq_ery</a>
-            <a class="caption-link report-link"
+
+            <p><a class="caption-link report-link"
             href="#"
             target="_blank"
-            rel="noopener noreferrer">작품 기록</a>
+            rel="noopener noreferrer"
+            title="작가노트 및 보고서_작품 설명 전문"
+            >작품 기록</a></p>
+
+            <p><a class="caption-link instagram-link"
+               href="#"
+               target="_blank"
+               rel="noopener noreferrer"
+               title="인스타그램_작품 간략 소개"
+               >@oneq_ery</a></p>
+            
         </div>
     </div>
 
@@ -304,12 +311,12 @@
 
 <div class="map-buttons">
     <div class="left-buttons">
-        <a href="#" class="home-button" onclick="return transitionToMain()">MAIN</a>
-        <button class="first-button" onclick="goToArtwork(0)">처음</button>
+        <a href="#" class="home-button" onclick="return transitionToMain()">돌아가기</a>
+        <button class="first-button" onclick="goToArtwork(0)">처음 역</button>
     </div>
 
 
-    <button class="last-button" onclick="goToArtwork(11)">마지막</button>
+    <button class="last-button" onclick="goToArtwork(11)">마지막 역</button>
 
 </div>
 
@@ -504,6 +511,24 @@ function updateMapPosition() {
     svg.setAttribute('width', mapWidth);
     svg.setAttribute('viewBox', `0 0 ${mapWidth} 100`);
 
+    const textScale = Math.max(
+        0.7,
+        Math.min(window.innerWidth / 1920, 1.5)
+    );
+
+    stations.forEach(station => {
+        const text = station.querySelector('text');
+        const circle = station.querySelector('circle');
+
+        if (text) {
+            text.style.fontSize = `${14 * textScale}px`;
+        }
+
+        if (circle) {
+            circle.setAttribute('r', 7 * textScale);
+        }
+    });
+
 
     const centers = Array.from(artworks).map(artwork => {
     const rect = artwork.getBoundingClientRect();
@@ -577,84 +602,84 @@ function updateActiveArtwork() {
             title: "떠올리기",
             size: "76 x 223cm, 순지에 수묵, 2023",
             instagramLink: "https://www.instagram.com/p/DeuWcBoHyGd/",
-            reportLink: ""
+            reportLink: "../pdf/yin-yang3.pdf"
         },
 
         "yin_yang-1": {
             title: "쉼",
             size: "72.7 x 60.6cm, 순지에 수묵, 2025",
             instagramLink: "https://www.instagram.com/p/DeuXwGpH3hq/",
-            reportLink: ""
+            reportLink: "../pdf/yin-yang1.pdf"
         },
 
         "yin_yang-2": {
             title: "형제자매",
             size: "68 x 66cm, 순지에 수묵, 2026",
             instagramLink: "https://www.instagram.com/p/DeuXSKpn5ru/",
-            reportLink: ""
+            reportLink: "../pdf/yin-yang2.pdf"
         },
 
         "yin_yang-4": {
             title: "우울",
             size: "97 x 130cm, 순지에 수묵, 2026",
             instagramLink: "https://www.instagram.com/p/DeuX3IinxeK/",
-            reportLink: ""
+            reportLink: "../pdf/yin-yang4.pdf"
         },
 
         "yin_yang-5": {
             title: "집중",
             size: "130 x 162cm, 순지에 수묵, 2026",
             instagramLink: "https://www.instagram.com/p/DeuX9ypH8wj/",
-            reportLink: ""
+            reportLink: "../pdf/yin-yang5.pdf"
         },
 
         "yin_yang-6": {
             title: "쌍둥이",
             size: "72.7 x 121.2cm, 순지에 수묵, 2026",
             instagramLink: "https://www.instagram.com/p/DeuXGGHHxuo/",
-            reportLink: ""
+            reportLink: "../pdf/yin-yang6.pdf"
         },
 
         "yin_yang-7": {
             title: "독자",
             size: "98.5 x 73cm, 순지에 수묵, 2026",
             instagramLink: "https://www.instagram.com/p/DeuXXqdn9AT/",
-            reportLink: ""
+            reportLink: "../pdf/yin-yang7.pdf"
         },
 
         "yin_yang-8": {
             title: "얼굴",
             size: "151 x 91.5cm, 순지에 수묵, 2026",
             instagramLink: "https://www.instagram.com/p/DeuXpLEH0Sr/",
-            reportLink: ""
+            reportLink: "../pdf/yin-yang8.pdf"
         },
 
         "yin_yang-9": {
             title: "군중",
             size: "97.5 x 196cm, 순지에 수묵, 2026",
-            instagramLinkk: "https://www.instagram.com/p/DewGlJvn2rT/",
-            reportLink: ""
+            instagramLink: "https://www.instagram.com/p/DewGlJvn2rT/",
+            reportLink: "../pdf/yin-yang9.pdf"
         },
 
         "yin_yang-10": {
             title: "죽음",
             size: "187.4 x 296.5cm, 순지에 수묵, 2026",
             instagramLink: "https://www.instagram.com/p/DeuYEOFn0sJ/",
-            reportLink: ""
+            reportLink: "../pdf/yin-yang10.pdf"
         },
 
         "yin_yang-11": {
             title: "사진",
             size: "68.5 x 404cm, 순지에 수묵, 2026",
             instagramLink: "https://www.instagram.com/p/DfFQRUzn2gO/",
-            reportLink: ""
+            reportLink: "../pdf/yin-yang11.pdf"
         },
 
         "yin_yang-12": {
             title: "숲0",
             size: "181.9 x 118.4cm, 순지에 수묵, 2026",
             instagramLink: "https://www.instagram.com/p/DfFQZj3Hwvk/",
-            reportLink: ""
+            reportLink: "../pdf/yin-yang12.pdf"
         }
     };
 
@@ -814,10 +839,38 @@ window.addEventListener('load', () => {
 });
 
 window.addEventListener('resize', () => {
-    updateSpaces();
-    updateMovingLight();
-});
 
+    // 현재 선택된 작품 기억
+    const activeArtwork =
+        document.querySelector('.artwork.active') || artworks[0];
+
+    // 작품 양끝 여백 다시 계산
+    updateSpaces();
+
+    // 화면 크기에 따른 레이아웃 계산이 끝난 뒤 위치 재조정
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+
+            // 선택된 작품을 화면 중앙으로 이동
+            const containerRect = container.getBoundingClientRect();
+            const artworkRect = activeArtwork.getBoundingClientRect();
+
+            const containerCenter =
+                containerRect.left + container.clientWidth / 2;
+
+            const artworkCenter =
+                artworkRect.left + artworkRect.width / 2;
+
+            container.scrollLeft += artworkCenter - containerCenter;
+
+            // 작품, 노선도, 빛의 위치 다시 갱신
+            updateActiveArtwork();
+            updateMapPosition();
+            updateMovingLight();
+
+        });
+    });
+});
 
 
 
